@@ -1,85 +1,131 @@
-<script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <main class="container">
+    <header class="card">
+      <h1>Welcome, {{ user?.first_name || 'Guest' }}!</h1>
+      <p class="subtitle">Theme: <strong>{{ colorScheme }}</strong></p>
+      <p v-if="user?.username" class="badge">@{{ user.username }}</p>
+    </header>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
-    </div>
-  </header>
-
-  <RouterView />
+    <section class="card">
+      <h2>Counter Demo</h2>
+      <p class="count">{{ count }}</p>
+      <div class="actions">
+        <button class="btn" @click="increment">+1 Increment</button>
+        <button class="btn secondary" @click="reset">Reset</button>
+      </div>
+    </section>
+  </main>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
+<script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
+import { useTelegram } from './composables/useTelegram'
+
+const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAlert } =
+  useTelegram()
+
+const count = ref(0)
+
+const increment = () => {
+  count.value++
+  triggerHaptic('light')
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+const reset = () => {
+  count.value = 0
+  triggerHaptic('medium')
 }
 
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
-  margin-top: 2rem;
+const handleMainButtonClick = () => {
+  triggerHaptic('heavy')
+  void showAlert(`Submitted count: ${count.value}`)
 }
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
+onMounted(() => {
+  showMainButton('Submit Count', handleMainButtonClick)
+})
+
+onUnmounted(() => {
+  hideMainButton(handleMainButtonClick)
+})
+</script>
+
+<style>
+:root {
+  --bg-color: var(--tg-theme-bg-color, #ffffff);
+  --secondary-bg: var(--tg-theme-secondary-bg-color, #f4f4f5);
+  --text-color: var(--tg-theme-text-color, #111827);
+  --hint-color: var(--tg-theme-hint-color, #6b7280);
+  --button-color: var(--tg-theme-button-color, #2481cc);
+  --button-text: var(--tg-theme-button-text-color, #ffffff);
 }
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
-nav a {
+.container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card {
+  background-color: var(--secondary-bg);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+h1,
+h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.25rem;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--hint-color);
+  font-size: 0.9rem;
+}
+
+.badge {
   display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--button-color);
+  color: var(--button-text);
+  font-size: 0.8rem;
 }
 
-nav a:first-of-type {
-  border: 0;
+.count {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 12px 0;
 }
 
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
+.actions {
+  display: flex;
+  gap: 10px;
+}
 
-  .logo {
-    margin: 0 2rem 0 0;
-  }
+.btn {
+  flex: 1;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--button-color);
+  color: var(--button-text);
+  font-weight: 600;
+  cursor: pointer;
+}
 
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
+.btn.secondary {
+  opacity: 0.8;
 }
 </style>
