@@ -1,4 +1,7 @@
 @import './base.css';
+@import 'tailwindcss';
+@import 'material-symbols';
+@config '../../tailwind.config.ts';
 
 #app {
   max-width: 1280px;

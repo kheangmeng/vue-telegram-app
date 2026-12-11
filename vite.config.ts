@@ -1,14 +1,13 @@
 import { fileURLToPath, URL } from 'node:url'
 
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, lazyPlugins } from 'vite-plus'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
 const [owner, repository] = process.env.GITHUB_REPOSITORY?.split('/') ?? []
 const base =
-  process.env.GITHUB_ACTIONS === 'true' &&
-  repository &&
-  repository !== `${owner}.github.io`
+  process.env.GITHUB_ACTIONS === 'true' && repository && repository !== `${owner}.github.io`
     ? `/${repository}/`
     : '/'
 
@@ -145,7 +144,7 @@ export default defineConfig({
       },
     ],
   },
-  plugins: lazyPlugins(() => [vue(), vueDevTools()]),
+  plugins: lazyPlugins(() => [tailwindcss(), vue(), vueDevTools()]),
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

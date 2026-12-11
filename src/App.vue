@@ -1,5 +1,5 @@
 <template>
-  <main class="container">
+  <!-- <main class="container">
     <header class="card">
       <h1>Welcome, {{ user?.first_name || 'Guest' }}!</h1>
       <p class="subtitle">Theme: <strong>{{ colorScheme }}</strong></p>
@@ -14,40 +14,41 @@
         <button class="btn secondary" @click="reset">Reset</button>
       </div>
     </section>
-  </main>
+  </main> -->
+  <RouterView></RouterView>
 </template>
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { useTelegram } from './composables/useTelegram'
+// import { useTelegram } from './composables/useTelegram'
 
-const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAlert } =
-  useTelegram()
+// const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAlert } =
+//   useTelegram()
 
-const count = ref(0)
+// const count = ref(0)
 
-const increment = () => {
-  count.value++
-  triggerHaptic('light')
-}
+// const increment = () => {
+//   count.value++
+//   triggerHaptic('light')
+// }
 
-const reset = () => {
-  count.value = 0
-  triggerHaptic('medium')
-}
+// const reset = () => {
+//   count.value = 0
+//   triggerHaptic('medium')
+// }
 
-const handleMainButtonClick = () => {
-  triggerHaptic('heavy')
-  void showAlert(`Submitted count: ${count.value}`)
-}
+// const handleMainButtonClick = () => {
+//   triggerHaptic('heavy')
+//   void showAlert(`Submitted count: ${count.value}`)
+// }
 
-onMounted(() => {
-  showMainButton('Submit Count', handleMainButtonClick)
-})
+// onMounted(() => {
+//   showMainButton('Submit Count', handleMainButtonClick)
+// })
 
-onUnmounted(() => {
-  hideMainButton(handleMainButtonClick)
-})
+// onUnmounted(() => {
+//   hideMainButton(handleMainButtonClick)
+// })
 </script>
 
 <style>

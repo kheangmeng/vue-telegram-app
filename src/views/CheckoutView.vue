@@ -1,0 +1,409 @@
+<script setup lang="ts">
+const orderItems = [
+  {
+    name: 'Honey Oat Latte',
+    desc: '12 oz · Barista Oat',
+    price: '$5.75',
+    img: '/Honey Oat Latte.jpg',
+  },
+  {
+    name: 'Almond Croissant',
+    desc: 'Warmed · Flaked Almonds',
+    price: '$4.75',
+    img: '/Almond Croissant.jpg',
+  },
+]
+const tips = [
+  { rate: 0, label: 'None' },
+  { rate: 0.1, label: '10%' },
+  { rate: 0.15, label: '15%' },
+  { rate: 0.2, label: '20%' },
+]
+</script>
+
+<template>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased">
+    <div
+      class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col pb-28"
+      data-stitch-vh="min-h-[884px]===min-h-screen"
+    >
+      <!-- Contextual Header -->
+      <header
+        class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
+      >
+        <!-- COMPONENT: button-icon -->
+        <router-link
+          to="/list"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          aria-label="Back to menu"
+          class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high active:scale-95 transition-colors duration-state-change ease-state-change shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </router-link>
+
+        <span
+          data-design-text-token="title-md"
+          class="font-body text-title-md text-light-on-surface"
+          >Your Order</span
+        >
+
+        <!-- COMPONENT: chip-with-icon -->
+        <button
+          id="checkout-scan-btn"
+          data-component-id="chip-with-icon"
+          data-component-type="chip"
+          data-component-variant="with-icon"
+          type="button"
+          class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+            >qr_code_scanner</span
+          >
+          <span
+            id="checkout-table-chip"
+            data-design-text-token="label-md"
+            class="text-label-md font-label"
+            >Table 04</span
+          >
+        </button>
+      </header>
+
+      <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Title & Table Service Banner -->
+        <section class="flex flex-col gap-gutter-md">
+          <!-- COMPONENT: typography-display -->
+          <h1
+            data-component-id="typography-display"
+            data-component-type="typography"
+            data-component-variant="display"
+            data-design-text-token="display-lg-mobile"
+            class="font-display text-display-lg-mobile text-light-on-surface text-balance"
+          >
+            Table Service
+          </h1>
+
+          <div
+            class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md"
+          >
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <div
+                class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0"
+              >
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
+                  >table_restaurant</span
+                >
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span
+                  id="service-location-title"
+                  data-design-text-token="label-lg"
+                  class="font-label text-label-lg text-light-on-surface"
+                  >Table 04 · Window Booth</span
+                >
+                <span
+                  data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Delivered to your seat in ~6 min</span
+                >
+              </div>
+            </div>
+            <button
+              id="switch-service-btn"
+              type="button"
+              class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant shrink-0"
+            >
+              <span data-design-text-token="label-md" class="font-label text-label-md">Switch</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Cart Items -->
+        <section aria-labelledby="bag-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between">
+            <h2
+              id="bag-heading"
+              data-design-text-token="label-md"
+              class="font-label text-label-md text-light-secondary uppercase tracking-wider"
+            >
+              Order Items
+            </h2>
+            <a href="../menu-list/MenuList.html" class="text-light-primary hover:underline">
+              <span data-design-text-token="label-md" class="font-label text-label-md"
+                >Add more</span
+              >
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-md">
+            <article
+              v-for="item in orderItems"
+              :key="item.name"
+              class="cart-row rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center gap-gutter-md"
+              data-unit-price="5.75"
+            >
+              <img
+                :src="item.img"
+                alt="Honey Oat Latte"
+                class="w-16 h-16 rounded-sm object-cover shrink-0"
+              />
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h3
+                    data-design-text-token="title-lg"
+                    class="font-title text-title-lg text-light-on-surface"
+                  >
+                    {{ item.name }}
+                  </h3>
+                  <span
+                    data-design-text-token="mono-md"
+                    class="row-total font-mono text-mono-md text-light-primary tabular-nums shrink-0"
+                    >{{ item.price }}</span
+                  >
+                </div>
+                <p
+                  data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                >
+                  {{ item.desc }}
+                </p>
+                <div class="pt-gutter-xs">
+                  <div
+                    role="group"
+                    aria-label="Honey Oat Latte quantity"
+                    data-component-id="stepper-standard"
+                    data-component-type="stepper"
+                    data-component-variant="standard"
+                    class="inline-flex items-center gap-gutter-sm p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant"
+                  >
+                    <button
+                      type="button"
+                      aria-label="Decrease quantity"
+                      class="qty-dec inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface disabled:opacity-40"
+                      disabled
+                    >
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+                        >remove</span
+                      >
+                    </button>
+                    <input
+                      type="number"
+                      min="1"
+                      max="10"
+                      value="1"
+                      aria-label="Quantity"
+                      class="qty-val w-7 text-center bg-transparent border-0 p-0 font-mono text-mono-sm text-light-on-surface tabular-nums focus:ring-0"
+                    />
+                    <button
+                      type="button"
+                      aria-label="Increase quantity"
+                      class="qty-inc inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high"
+                    >
+                      <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+                        >add</span
+                      >
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Barista Tip -->
+        <section
+          aria-labelledby="tip-heading"
+          class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-lg"
+        >
+          <div class="flex items-baseline justify-between">
+            <h2
+              id="tip-heading"
+              data-design-text-token="title-md"
+              class="font-body text-title-md text-light-on-surface"
+            >
+              Barista Tip
+            </h2>
+            <span
+              id="tip-display"
+              data-design-text-token="mono-sm"
+              class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+              >15% ($1.58)</span
+            >
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <button
+              v-for="tip in tips"
+              :key="tip.rate"
+              type="button"
+              data-tip-rate="0"
+              aria-pressed="false"
+              class="tip-btn py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change"
+            >
+              <span data-design-text-token="label-md" class="font-label text-label-md">{{
+                tip.label
+              }}</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Payment Method -->
+        <section
+          aria-labelledby="payment-heading"
+          class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-lg"
+        >
+          <div class="flex items-center justify-between">
+            <h2
+              id="payment-heading"
+              data-design-text-token="title-md"
+              class="font-body text-title-md text-light-on-surface"
+            >
+              Payment Method
+            </h2>
+            <div class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Encrypted</span>
+            </div>
+          </div>
+
+          <div
+            class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md"
+          >
+            <div class="flex items-center gap-gutter-md">
+              <div
+                class="w-10 h-7 rounded-sm bg-light-surface-container border border-light-outline-variant inline-flex items-center justify-center"
+              >
+                <span
+                  class="material-symbols-outlined text-title-md text-light-on-surface"
+                  aria-hidden="true"
+                  >credit_card</span
+                >
+              </div>
+              <div class="flex flex-col">
+                <span
+                  data-design-text-token="label-lg"
+                  class="font-label text-label-lg text-light-on-surface"
+                  >Visa ending in 4242</span
+                >
+                <span
+                  data-design-text-token="body-sm"
+                  class="font-body text-body-sm text-light-on-surface-variant"
+                  >Apple Pay &amp; cards accepted</span
+                >
+              </div>
+            </div>
+            <span
+              data-design-text-token="label-md"
+              class="font-label text-label-md text-light-primary"
+              >Default</span
+            >
+          </div>
+        </section>
+
+        <!-- Order Summary -->
+        <section
+          aria-labelledby="summary-heading"
+          class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
+        >
+          <h2
+            id="summary-heading"
+            data-design-text-token="label-md"
+            class="font-label text-label-md text-light-secondary uppercase tracking-wider"
+          >
+            Order Summary
+          </h2>
+
+          <div class="flex items-baseline justify-between">
+            <span
+              data-design-text-token="body-md"
+              class="font-body text-body-md text-light-on-surface-variant"
+              >Subtotal</span
+            >
+            <span
+              id="summary-subtotal"
+              data-design-text-token="mono-md"
+              class="font-mono text-mono-md text-light-on-surface tabular-nums"
+              >$10.50</span
+            >
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span
+              data-design-text-token="body-md"
+              class="font-body text-body-md text-light-on-surface-variant"
+              >Estimated Tax</span
+            >
+            <span
+              id="summary-tax"
+              data-design-text-token="mono-md"
+              class="font-mono text-mono-md text-light-on-surface tabular-nums"
+              >$0.89</span
+            >
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span
+              data-design-text-token="body-md"
+              class="font-body text-body-md text-light-on-surface-variant"
+              >Barista Tip</span
+            >
+            <span
+              id="summary-tip"
+              data-design-text-token="mono-md"
+              class="font-mono text-mono-md text-light-on-surface tabular-nums"
+              >$1.58</span
+            >
+          </div>
+          <div
+            class="border-t border-light-outline-variant pt-gutter-sm flex items-baseline justify-between"
+          >
+            <span
+              data-design-text-token="title-lg"
+              class="font-title text-title-lg text-light-on-surface"
+              >Total</span
+            >
+            <span
+              id="summary-total"
+              data-design-text-token="mono-md"
+              class="font-mono text-mono-md text-light-primary tabular-nums"
+              >$12.97</span
+            >
+          </div>
+        </section>
+      </main>
+
+      <!-- Sticky Checkout Dock -->
+      <footer
+        class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant"
+      >
+        <div class="w-full max-w-md mx-auto px-page-margin py-gutter-md">
+          <!-- COMPONENT: button-primary -->
+          <button
+            id="pay-btn"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          >
+            <span
+              id="pay-btn-label"
+              data-design-text-token="label-lg"
+              class="text-label-lg font-label tabular-nums"
+              >Pay $12.97</span
+            >
+          </button>
+        </div>
+      </footer>
+
+      <!-- Confirmation Toast -->
+      <div
+        id="checkout-toast"
+        role="status"
+        class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-40 px-gutter-lg py-gutter-sm rounded-full bg-light-inverse-surface text-light-inverse-on-surface shadow-lg"
+      >
+        <span data-design-text-token="label-md" class="font-label text-label-md"
+          >Order sent to laCaafee bar · Table 04</span
+        >
+      </div>
+    </div>
+  </body>
+</template>

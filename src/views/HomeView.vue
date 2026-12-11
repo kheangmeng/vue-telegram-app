@@ -1,9 +1,87 @@
 <script setup lang="ts">
-import TheWelcome from '../components/TheWelcome.vue'
+import { useTelegram } from '../composables/useTelegram'
+
+const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAlert } =
+  useTelegram()
 </script>
 
 <template>
   <main>
-    <TheWelcome />
+    <body class="bg-light-surface text-light-on-surface font-body antialiased">
+      <div
+        class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface flex flex-col gap-5 pb-28"
+        data-stitch-vh="min-h-[884px]===min-h-screen"
+      >
+        <header
+          class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
+        >
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img
+              src="/Honey Oat Latte.jpg"
+              alt="laCaafee emblem"
+              class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
+            />
+            <div class="flex flex-col min-w-0">
+              <span
+                data-design-text-token="title-lg"
+                class="font-title text-title-lg text-light-on-surface leading-tight"
+                >laCaafee</span
+              >
+              <span
+                id="table-status-text"
+                data-design-text-token="body-sm"
+                class="font-body text-body-sm text-light-on-surface-variant"
+                >Roastery &amp; Bakehouse</span
+              >
+            </div>
+          </div>
+          <button
+            id="header-scan-btn"
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+              >qr_code_scanner</span
+            >
+            <span
+              id="header-scan-label"
+              data-design-text-token="label-md"
+              class="text-label-md font-label"
+              >Scan Table</span
+            >
+          </button>
+        </header>
+
+        <div
+          class="flex flex-col items-center justify-center gap-gutter-md px-page-margin py-gutter-lg"
+        >
+          <header>
+            <h1>Welcome, {{ user?.first_name || 'Guest' }}!</h1>
+            <p class="subtitle">You can order from here</p>
+          </header>
+          <router-link to="/list">
+            <button
+              id="header-scan-btn"
+              data-component-id="chip-with-icon"
+              data-component-type="chip"
+              data-component-variant="with-icon"
+              type="button"
+              class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
+              <span
+                id="header-scan-label"
+                data-design-text-token="label-md"
+                class="text-label-md font-label"
+                >Menu List</span
+              >
+            </button>
+          </router-link>
+        </div>
+      </div>
+    </body>
   </main>
 </template>
