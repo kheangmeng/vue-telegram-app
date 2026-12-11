@@ -59,8 +59,8 @@ const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAl
           class="flex flex-col items-center justify-center gap-gutter-md px-page-margin py-gutter-lg"
         >
           <header>
-            <h1>Welcome, {{ user?.first_name || 'Guest' }}!</h1>
-            <p class="subtitle">You can order from here</p>
+            <h1 class="text-light-on-surface">Welcome, {{ user?.first_name || 'Guest' }}!</h1>
+            <p class="text-light-on-surface">You can order from here</p>
           </header>
           <router-link to="/list">
             <button
