@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useTelegram } from '../composables/useTelegram'
+
+const { triggerHaptic } = useTelegram()
+
 const orderItems = [
   {
     name: 'Honey Oat Latte',
@@ -39,6 +43,7 @@ const tips = [
           data-component-variant="icon"
           aria-label="Back to menu"
           class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high active:scale-95 transition-colors duration-state-change ease-state-change shrink-0"
+          @click="triggerHaptic('light')"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
         </router-link>
@@ -57,6 +62,7 @@ const tips = [
           data-component-variant="with-icon"
           type="button"
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+          @click="triggerHaptic('medium')"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true"
             >qr_code_scanner</span
@@ -113,6 +119,7 @@ const tips = [
               id="switch-service-btn"
               type="button"
               class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant shrink-0"
+              @click="triggerHaptic('heavy')"
             >
               <span data-design-text-token="label-md" class="font-label text-label-md">Switch</span>
             </button>
@@ -129,11 +136,15 @@ const tips = [
             >
               Order Items
             </h2>
-            <a href="../menu-list/MenuList.html" class="text-light-primary hover:underline">
+            <router-link
+              to="/list"
+              class="text-light-primary hover:underline"
+              @click="triggerHaptic('light')"
+            >
               <span data-design-text-token="label-md" class="font-label text-label-md"
                 >Add more</span
               >
-            </a>
+            </router-link>
           </div>
 
           <div class="grid grid-cols-1 gap-gutter-md">
@@ -182,6 +193,7 @@ const tips = [
                       aria-label="Decrease quantity"
                       class="qty-dec inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface disabled:opacity-40"
                       disabled
+                      @click="triggerHaptic('medium')"
                     >
                       <span class="material-symbols-outlined text-title-md" aria-hidden="true"
                         >remove</span
@@ -199,6 +211,7 @@ const tips = [
                       type="button"
                       aria-label="Increase quantity"
                       class="qty-inc inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high"
+                      @click="triggerHaptic('medium')"
                     >
                       <span class="material-symbols-outlined text-title-md" aria-hidden="true"
                         >add</span
@@ -239,6 +252,7 @@ const tips = [
               data-tip-rate="0"
               aria-pressed="false"
               class="tip-btn py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span data-design-text-token="label-md" class="font-label text-label-md">{{
                 tip.label
@@ -383,6 +397,7 @@ const tips = [
             data-component-variant="primary"
             type="button"
             class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            @click="triggerHaptic('heavy')"
           >
             <span
               id="pay-btn-label"

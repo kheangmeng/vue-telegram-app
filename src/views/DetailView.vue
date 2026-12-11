@@ -1,4 +1,8 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { useTelegram } from '../composables/useTelegram'
+
+const { triggerHaptic } = useTelegram()
+</script>
 
 <template>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -18,6 +22,7 @@
           data-component-variant="icon"
           aria-label="Back to menu"
           class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high active:scale-95 transition-colors duration-state-change ease-state-change shrink-0"
+          @click="triggerHaptic('light')"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
         </router-link>
@@ -36,6 +41,7 @@
           data-component-variant="with-icon"
           type="button"
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+          @click="triggerHaptic('medium')"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true"
             >qr_code_scanner</span
@@ -180,6 +186,7 @@
               data-size-delta="-0.50"
               aria-pressed="false"
               class="size-option p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span
                 data-design-text-token="label-lg"
@@ -198,6 +205,7 @@
               data-size-delta="0"
               aria-pressed="true"
               class="size-option p-gutter-md rounded-md bg-light-surface-variant border border-light-primary text-left transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span
                 data-design-text-token="label-lg"
@@ -216,6 +224,7 @@
               data-size-delta="0.75"
               aria-pressed="false"
               class="size-option p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span
                 data-design-text-token="label-lg"
@@ -248,6 +257,7 @@
               type="button"
               aria-pressed="true"
               class="milk-chip inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span data-design-text-token="label-md" class="text-label-md font-label"
                 >Barista Oat</span
@@ -257,6 +267,7 @@
               type="button"
               aria-pressed="false"
               class="milk-chip inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high font-label transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span data-design-text-token="label-md" class="text-label-md font-label"
                 >Whole Jersey</span
@@ -266,6 +277,7 @@
               type="button"
               aria-pressed="false"
               class="milk-chip inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high font-label transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span data-design-text-token="label-md" class="text-label-md font-label">Almond</span>
             </button>
@@ -301,6 +313,7 @@
               aria-label="Decrease quantity"
               disabled
               class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface disabled:opacity-40"
+              @click="triggerHaptic('medium')"
             >
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
             </button>
@@ -320,6 +333,7 @@
               type="button"
               aria-label="Increase quantity"
               class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high"
+              @click="triggerHaptic('medium')"
             >
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
             </button>
@@ -333,6 +347,7 @@
               data-component-variant="primary"
               type="button"
               class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              @click="triggerHaptic('heavy')"
             >
               <span
                 id="add-order-label"

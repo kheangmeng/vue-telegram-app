@@ -42,6 +42,7 @@ const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAl
             data-component-variant="with-icon"
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="triggerHaptic('medium')"
           >
             <span class="material-symbols-outlined text-title-md" aria-hidden="true"
               >qr_code_scanner</span
@@ -62,7 +63,7 @@ const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAl
             <h1 class="text-light-on-surface">Welcome, {{ user?.first_name || 'Guest' }}!</h1>
             <p class="text-light-on-surface">You can order from here</p>
           </header>
-          <router-link to="/list">
+          <router-link to="/list" @click="triggerHaptic('light')">
             <button
               id="header-scan-btn"
               data-component-id="chip-with-icon"

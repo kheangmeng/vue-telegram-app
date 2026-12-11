@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { useTelegram } from '../composables/useTelegram'
+
+const { triggerHaptic } = useTelegram()
+
 const categories = [
   'Espresso',
   'Cappuccino',
@@ -55,7 +59,11 @@ const items = [
       <header
         class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
       >
-        <router-link to="/" class="flex items-center gap-gutter-md min-w-0">
+        <router-link
+          to="/"
+          class="flex items-center gap-gutter-md min-w-0"
+          @click="triggerHaptic('light')"
+        >
           <img
             src="/Honey Oat Latte.jpg"
             alt="laCaafee emblem"
@@ -84,6 +92,7 @@ const items = [
           data-component-variant="with-icon"
           type="button"
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+          @click="triggerHaptic('medium')"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true"
             >qr_code_scanner</span
@@ -138,6 +147,7 @@ const items = [
           <router-link
             to="/detail"
             class="block focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary rounded-md"
+            @click="triggerHaptic('light')"
           >
             <!-- COMPONENT: card-elevated -->
             <article
@@ -186,6 +196,7 @@ const items = [
               aria-pressed="true"
               type="button"
               class="category-chip shrink-0 inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span data-design-text-token="label-md" class="text-label-md font-label"
                 >All Menu</span
@@ -202,6 +213,7 @@ const items = [
               aria-pressed="false"
               type="button"
               class="category-chip shrink-0 inline-flex items-center px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high font-label transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('medium')"
             >
               <span data-design-text-token="label-md" class="text-label-md font-label">{{
                 category
@@ -221,6 +233,7 @@ const items = [
               data-component-variant="interactive"
               :data-item-category="item.name"
               class="menu-item w-full flex items-center gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+              @click="triggerHaptic('light')"
             >
               <img
                 :src="item.img"
@@ -263,6 +276,7 @@ const items = [
           data-component-variant="with-icon"
           type="button"
           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          @click="triggerHaptic('medium')"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
             >qr_code_scanner</span
