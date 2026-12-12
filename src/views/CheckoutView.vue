@@ -1,7 +1,31 @@
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useTelegram } from '../composables/useTelegram'
 
-const { triggerHaptic } = useTelegram()
+const { triggerHaptic, showMainButton, hideMainButton, setMainButtonState, showAlert } =
+  useTelegram()
+const isSubmitting = ref(false)
+
+const handleMainButtonClick = async () => {
+  if (isSubmitting.value) return
+  isSubmitting.value = true
+  triggerHaptic('medium')
+  setMainButtonState({ isEnabled: false, isLoaderVisible: true })
+
+  try {
+    await showAlert(`Submitted item(s).`)
+  } finally {
+    isSubmitting.value = false
+    setMainButtonState({ isEnabled: true, isLoaderVisible: false })
+  }
+}
+onMounted(() => {
+  showMainButton(`Confirm`, handleMainButtonClick)
+})
+
+onUnmounted(() => {
+  hideMainButton(handleMainButtonClick)
+})
 
 const orderItems = [
   {

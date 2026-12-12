@@ -143,6 +143,21 @@ export function useTelegram() {
     mainButton.setParams({ isVisible: false })
   })
 
+  const setMainButtonState = (params: {
+    text?: string
+    isEnabled?: boolean
+    isLoaderVisible?: boolean
+  }) => {
+    if (!mainButton.isMounted() && mainButton.mount.isAvailable()) {
+      mainButton.mount()
+    }
+    try {
+      mainButton.setParams?.(params)
+    } catch {
+      // Ignore when unavailable in current runtime
+    }
+  }
+
   const confirmAndCloseWebApp = async (options?: {
     title?: string
     message?: string
@@ -193,6 +208,7 @@ export function useTelegram() {
     initDataRaw: retrieveRawInitData(),
     showMainButton,
     hideMainButton,
+    setMainButtonState,
     triggerHaptic,
     showAlert,
     enableClosingConfirmation,
