@@ -1,6 +1,6 @@
 import './assets/main.css'
 
-import { init } from '@tma.js/sdk-vue'
+import { init, mockTelegramEnv } from '@tma.js/sdk-vue'
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 
@@ -20,6 +20,7 @@ import router from './router'
 //     tgWebAppData: new URLSearchParams([
 //       ['user', JSON.stringify({ id: 12345678, first_name: 'TestUser' })],
 //       ['hash', 'mock-hash'],
+//       ['signature', 'mock-signature'],
 //       ['auth_date', '1700000000'],
 //     ]),
 //   },

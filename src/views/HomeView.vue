@@ -1,8 +1,24 @@
 <script setup lang="ts">
 import { useTelegram } from '../composables/useTelegram'
+import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 
 const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAlert } =
   useTelegram()
+const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearResult } =
+  useNativeQrScanner()
+
+const handleScanQrCode = async () => {
+  try {
+    const result = await scanQrCode()
+    if (result) {
+      showAlert(`Scanned QR Code: ${result}`)
+    } else {
+      showAlert('No QR code detected.')
+    }
+  } catch (error) {
+    showAlert(`Error scanning QR code: ${error}`)
+  }
+}
 </script>
 
 <template>
@@ -41,8 +57,9 @@ const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAl
             data-component-type="chip"
             data-component-variant="with-icon"
             type="button"
-            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
-            @click="triggerHaptic('medium')"
+            :disabled="!isSupported"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full disabled:bg-slate-200 bg-light-surface-container-lowest border disabled:border-slate-300 border-light-outline-variant disabled:text-slate-500 text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="handleScanQrCode"
           >
             <span class="material-symbols-outlined text-title-md" aria-hidden="true"
               >qr_code_scanner</span
