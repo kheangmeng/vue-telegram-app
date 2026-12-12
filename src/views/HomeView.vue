@@ -2,8 +2,18 @@
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 
-const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAlert } =
-  useTelegram()
+const {
+  user,
+  isVerticalSwipeEnabled,
+  closeWebApp,
+  enableVerticalSwipes,
+  disableVerticalSwipes,
+  colorScheme,
+  showMainButton,
+  hideMainButton,
+  triggerHaptic,
+  showAlert,
+} = useTelegram()
 const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearResult } =
   useNativeQrScanner()
 
@@ -18,6 +28,20 @@ const handleScanQrCode = async () => {
   } catch (error) {
     showAlert(`Error scanning QR code: ${error}`)
   }
+}
+
+const toggleSwipe = () => {
+  triggerHaptic('light')
+  if (isVerticalSwipeEnabled) {
+    enableVerticalSwipes()
+  } else {
+    disableVerticalSwipes()
+  }
+}
+
+const handleClose = () => {
+  triggerHaptic('medium')
+  closeWebApp()
 }
 </script>
 
@@ -101,6 +125,41 @@ const handleScanQrCode = async () => {
               >
             </button>
           </router-link>
+          <button
+            id="header-scan-btn"
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="handleClose"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
+            <span
+              id="header-scan-label"
+              data-design-text-token="label-md"
+              class="text-label-md font-label"
+              >Close Mini App</span
+            >
+          </button>
+          <button
+            id="header-scan-btn"
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="toggleSwipe"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
+            <span
+              id="header-scan-label"
+              data-design-text-token="label-md"
+              class="text-label-md font-label"
+            >
+              {{ isVerticalSwipeEnabled ? 'Allow Vertical Swipe' : 'Lock Vertical Swipe' }}
+            </span>
+          </button>
         </div>
       </div>
     </body>

@@ -10,6 +10,8 @@ import {
   hapticFeedback,
   popup,
   retrieveRawInitData,
+  closingBehavior,
+  swipeBehavior,
 } from '@tma.js/sdk-vue'
 
 let isInitialized = false
@@ -25,6 +27,8 @@ export function useTelegram() {
 
   const isDark = useSignal(themeParams.isDark)
   const colorScheme = computed(() => (isDark.value ? 'dark' : 'light'))
+  const isClosingConfirmationEnabled = useSignal(closingBehavior.isConfirmationEnabled)
+  const isVerticalSwipeEnabled = useSignal(swipeBehavior.isVerticalEnabled)
 
   const mountModules = async () => {
     if (miniApp.mount.isAvailable() && !miniApp.isMounted()) {
@@ -53,6 +57,14 @@ export function useTelegram() {
 
     if (mainButton.mount.isAvailable() && !mainButton.isMounted()) {
       mainButton.mount()
+    }
+
+    if (closingBehavior.mount.isAvailable() && !closingBehavior.isMounted()) {
+      closingBehavior.mount()
+    }
+
+    if (swipeBehavior.mount.isAvailable() && !swipeBehavior.isMounted()) {
+      swipeBehavior.mount()
     }
   }
 
@@ -93,6 +105,36 @@ export function useTelegram() {
     }
   }
 
+  const enableClosingConfirmation = () => {
+    if (!closingBehavior.enableConfirmation.isAvailable()) return false
+    closingBehavior.enableConfirmation()
+    return true
+  }
+
+  const disableClosingConfirmation = () => {
+    if (!closingBehavior.disableConfirmation.isAvailable()) return false
+    closingBehavior.disableConfirmation()
+    return true
+  }
+
+  const enableVerticalSwipes = () => {
+    if (!swipeBehavior.enableVertical.isAvailable()) return false
+    swipeBehavior.enableVertical()
+    return true
+  }
+
+  const disableVerticalSwipes = () => {
+    if (!swipeBehavior.disableVertical.isAvailable()) return false
+    swipeBehavior.disableVertical()
+    return true
+  }
+
+  const closeWebApp = () => {
+    if (!miniApp.close.isAvailable()) return false
+    miniApp.close()
+    return true
+  }
+
   onMounted(() => {
     void mountModules()
   })
@@ -105,10 +147,17 @@ export function useTelegram() {
     launchParams,
     user,
     colorScheme,
+    isClosingConfirmationEnabled,
+    isVerticalSwipeEnabled,
     initDataRaw: retrieveRawInitData(),
     showMainButton,
     hideMainButton,
     triggerHaptic,
     showAlert,
+    enableClosingConfirmation,
+    disableClosingConfirmation,
+    enableVerticalSwipes,
+    disableVerticalSwipes,
+    closeWebApp,
   }
 }
