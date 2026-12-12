@@ -79,6 +79,9 @@ const handleScanQrCode = async () => {
           <header>
             <h1 class="text-light-on-surface">Welcome, {{ user?.first_name || 'Guest' }}!</h1>
             <p class="text-light-on-surface">You can order from here</p>
+            <h3 class="text-light-on-surface">
+              <strong>Table:</strong> {{ scannedValue || 'None' }}
+            </h3>
           </header>
           <router-link to="/list" @click="triggerHaptic('light')">
             <button

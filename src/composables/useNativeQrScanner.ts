@@ -1,13 +1,7 @@
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onUnmounted } from 'vue'
 import { qrScanner } from '@tma.js/sdk-vue'
 
-type QrScannerApi = {
-  isAvailable?: () => boolean
-  open?: (params?: { text?: string }) => Promise<string | null | undefined>
-  close?: () => void
-}
-
-const scanner = qrScanner as unknown as QrScannerApi
+const scanner = qrScanner
 
 export function useNativeQrScanner() {
   const isSupported = ref(false)
@@ -15,17 +9,9 @@ export function useNativeQrScanner() {
   const scannedValue = ref<string | null>(null)
   const errorMessage = ref<string | null>(null)
 
-  const refreshAvailability = () => {
-    try {
-      isSupported.value = Boolean(scanner.isAvailable?.() && typeof scanner.open === 'function')
-    } catch {
-      isSupported.value = false
-    }
-  }
-
   const scanQrCode = async (promptText = 'Align a QR code inside the frame') => {
     errorMessage.value = null
-    if (!isSupported.value || typeof scanner.open !== 'function') {
+    if (!scanner.isSupported()) {
       isSupported.value = false
       errorMessage.value = 'Native QR scanner is unavailable on this client or platform.'
       return null
@@ -33,7 +19,10 @@ export function useNativeQrScanner() {
 
     isScanning.value = true
     try {
-      const result = await scanner.open({ text: promptText })
+      const result = await scanner.capture({
+        text: promptText,
+        capture: (qr) => qr.startsWith('https://'),
+      })
       if (typeof result === 'string' && result.length > 0) {
         scannedValue.value = result
         return result
@@ -60,20 +49,15 @@ export function useNativeQrScanner() {
     errorMessage.value = null
   }
 
-  onMounted(() => {
-    refreshAvailability()
-  })
-
   onUnmounted(() => {
     cancelScan()
   })
 
   return {
-    isSupported,
+    isSupported: scanner.isSupported(),
     isScanning,
     scannedValue,
     errorMessage,
-    refreshAvailability,
     scanQrCode,
     cancelScan,
     clearResult,
