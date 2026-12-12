@@ -5,7 +5,7 @@ import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 const {
   user,
   isVerticalSwipeEnabled,
-  closeWebApp,
+  confirmAndCloseWebApp,
   enableVerticalSwipes,
   disableVerticalSwipes,
   colorScheme,
@@ -33,15 +33,20 @@ const handleScanQrCode = async () => {
 const toggleSwipe = () => {
   triggerHaptic('light')
   if (isVerticalSwipeEnabled) {
-    enableVerticalSwipes()
-  } else {
     disableVerticalSwipes()
+  } else {
+    enableVerticalSwipes()
   }
 }
 
-const handleClose = () => {
+const handleClose = async () => {
   triggerHaptic('medium')
-  closeWebApp()
+  await confirmAndCloseWebApp({
+    title: 'Leave Mini App?',
+    message: 'Are you sure you want to close this Mini App?',
+    confirmText: 'Yes, Close',
+    cancelText: 'Cancel',
+  })
 }
 </script>
 

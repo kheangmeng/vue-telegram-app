@@ -143,6 +143,47 @@ export function useTelegram() {
     mainButton.setParams({ isVisible: false })
   })
 
+  const confirmAndCloseWebApp = async (options?: {
+    title?: string
+    message?: string
+    confirmText?: string
+    cancelText?: string
+  }) => {
+    const title = options?.title ?? 'Close Mini App?'
+    const message = options?.message ?? 'Any unsaved progress in this session may be lost.'
+    const confirmText = options?.confirmText ?? 'Close'
+    const cancelText = options?.cancelText ?? 'Stay'
+
+    let confirmed = false
+
+    if (popup.show.isAvailable()) {
+      const result = await popup.show({
+        title,
+        message,
+        buttons: [
+          { id: 'cancel', type: 'cancel', text: cancelText },
+          { id: 'confirm', type: 'destructive', text: confirmText },
+        ],
+      } as Parameters<typeof popup.show>[0])
+
+      const buttonId =
+        typeof result === 'string'
+          ? result
+          : ((result as unknown as { buttonId?: string; id?: string } | null)?.buttonId ??
+            (result as unknown as { id?: string } | null | undefined)?.id)
+
+      confirmed = buttonId === 'confirm'
+    } else {
+      confirmed = window.confirm(`${title}\n\n${message}`)
+    }
+
+    if (confirmed) {
+      closeWebApp()
+    }
+
+    return confirmed
+  }
+
   return {
     launchParams,
     user,
@@ -159,5 +200,6 @@ export function useTelegram() {
     enableVerticalSwipes,
     disableVerticalSwipes,
     closeWebApp,
+    confirmAndCloseWebApp,
   }
 }
