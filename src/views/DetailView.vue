@@ -1,23 +1,18 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 
 const router = useRouter()
-const { triggerHaptic, showMainButton, hideMainButton, showBackButton, showAlert } = useTelegram()
+const { triggerHaptic, showBackButton, showAlert } = useTelegram()
 const { scanQrCode } = useNativeQrScanner()
 
 onMounted(() => {
-  showMainButton(`Add to order · $5.75`, () => router.push('/payment'))
   showBackButton(`Back to menu`, () => {
     triggerHaptic('light')
     router.go(-1)
   })
-})
-
-onUnmounted(() => {
-  hideMainButton()
 })
 
 const handleScanQrCode = async () => {
@@ -393,7 +388,7 @@ const handleScanQrCode = async () => {
             </button>
           </div>
 
-          <!-- <router-link to="/checkout">
+          <router-link to="/checkout">
             <button
               id="add-to-order-btn"
               data-component-id="button-primary"
@@ -410,7 +405,7 @@ const handleScanQrCode = async () => {
                 >Add to order · $5.75</span
               >
             </button>
-          </router-link> -->
+          </router-link>
         </div>
       </footer>
 

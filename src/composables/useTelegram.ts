@@ -15,6 +15,16 @@ import {
   swipeBehavior,
 } from '@tma.js/sdk-vue'
 
+type ViewportFullscreenApi = {
+  isMounted?: () => boolean
+  mount?: () => Promise<void>
+  expand?: { isAvailable?: () => boolean; (): void }
+  bindCssVars?: { isAvailable?: () => boolean; (): void }
+  requestFullscreen?: { isAvailable?: () => boolean; (): Promise<void> }
+  exitFullscreen?: { isAvailable?: () => boolean; (): Promise<void> }
+  isFullscreen?: unknown
+}
+
 let isInitialized = false
 
 export function useTelegram() {
@@ -26,6 +36,7 @@ export function useTelegram() {
   const launchParams = retrieveLaunchParams()
   const user = computed(() => launchParams.tgWebAppData?.user ?? null)
 
+  const vp = viewport as unknown as ViewportFullscreenApi
   const isDark = useSignal(themeParams.isDark)
   const colorScheme = computed(() => (isDark.value ? 'dark' : 'light'))
   const isClosingConfirmationEnabled = useSignal(closingBehavior.isConfirmationEnabled)
@@ -70,6 +81,35 @@ export function useTelegram() {
 
     if (swipeBehavior.mount.isAvailable() && !swipeBehavior.isMounted()) {
       swipeBehavior.mount()
+    }
+  }
+
+  const enableFullScreen = async () => {
+    try {
+      if (!vp.isMounted?.() && typeof vp.mount === 'function') {
+        await vp.mount()
+      }
+      if (vp.bindCssVars?.isAvailable?.()) {
+        vp.bindCssVars()
+      }
+      if (vp.expand?.isAvailable?.()) {
+        vp.expand()
+      }
+      if (vp.requestFullscreen?.isAvailable?.()) {
+        await vp.requestFullscreen()
+      }
+    } catch {
+      // Fallback: expand() still stretches the Mini App sheet when true fullscreen is unsupported
+    }
+  }
+
+  const exitFullScreen = async () => {
+    try {
+      if (vp.exitFullscreen?.isAvailable?.()) {
+        await vp.exitFullscreen()
+      }
+    } catch {
+      // Ignore if not in fullscreen mode
     }
   }
 
@@ -243,5 +283,7 @@ export function useTelegram() {
     disableVerticalSwipes,
     closeWebApp,
     confirmAndCloseWebApp,
+    enableFullScreen,
+    exitFullScreen,
   }
 }

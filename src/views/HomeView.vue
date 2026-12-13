@@ -13,6 +13,8 @@ const {
   hideMainButton,
   triggerHaptic,
   showAlert,
+  enableFullScreen,
+  exitFullScreen,
 } = useTelegram()
 const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearResult } =
   useNativeQrScanner()
@@ -165,6 +167,41 @@ const handleClose = async () => {
             >
               {{ isVerticalSwipeEnabled ? 'Allow Vertical Swipe' : 'Lock Vertical Swipe' }}
             </span>
+          </button>
+          <button
+            id="header-scan-btn"
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="enableFullScreen"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
+            <span
+              id="header-scan-label"
+              data-design-text-token="label-md"
+              class="text-label-md font-label"
+              >Enable Full screen</span
+            >
+          </button>
+
+          <button
+            id="header-scan-btn"
+            data-component-id="chip-with-icon"
+            data-component-type="chip"
+            data-component-variant="with-icon"
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="exitFullScreen"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
+            <span
+              id="header-scan-label"
+              data-design-text-token="label-md"
+              class="text-label-md font-label"
+              >Exit Full screen</span
+            >
           </button>
         </div>
       </div>
