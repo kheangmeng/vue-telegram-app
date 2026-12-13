@@ -2,8 +2,14 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useTelegram } from '../composables/useTelegram'
 
-const { triggerHaptic, showMainButton, hideMainButton, setMainButtonState, showAlert } =
-  useTelegram()
+const {
+  triggerHaptic,
+  showBackButton,
+  showMainButton,
+  hideMainButton,
+  setMainButtonState,
+  showAlert,
+} = useTelegram()
 const isSubmitting = ref(false)
 
 const handleMainButtonClick = async () => {
@@ -20,7 +26,10 @@ const handleMainButtonClick = async () => {
   }
 }
 onMounted(() => {
-  showMainButton(`Confirm`, handleMainButtonClick)
+  showMainButton(`Pay $12.97`, handleMainButtonClick)
+  showBackButton(`Back to menu`, () => {
+    triggerHaptic('light')
+  })
 })
 
 onUnmounted(() => {
@@ -409,11 +418,10 @@ const tips = [
       </main>
 
       <!-- Sticky Checkout Dock -->
-      <footer
+      <!-- <footer
         class="fixed bottom-0 left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant"
       >
         <div class="w-full max-w-md mx-auto px-page-margin py-gutter-md">
-          <!-- COMPONENT: button-primary -->
           <button
             id="pay-btn"
             data-component-id="button-primary"
@@ -431,7 +439,7 @@ const tips = [
             >
           </button>
         </div>
-      </footer>
+      </footer> -->
 
       <!-- Confirmation Toast -->
       <div

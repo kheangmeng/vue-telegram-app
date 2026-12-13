@@ -6,6 +6,7 @@ import {
   miniApp,
   viewport,
   themeParams,
+  backButton,
   mainButton,
   hapticFeedback,
   popup,
@@ -55,6 +56,10 @@ export function useTelegram() {
       viewport.bindCssVars()
     }
 
+    if (backButton.mount.isAvailable() && !backButton.isMounted()) {
+      backButton.mount()
+    }
+
     if (mainButton.mount.isAvailable() && !mainButton.isMounted()) {
       mainButton.mount()
     }
@@ -68,6 +73,23 @@ export function useTelegram() {
     }
   }
 
+  const showBackButton = (text: string, onClick: () => void) => {
+    if (!backButton.isMounted() && backButton.mount.isAvailable()) {
+      backButton.mount()
+    }
+    backButton.show()
+    backButton.isVisible()
+    backButton.onClick(onClick)
+  }
+
+  const hideBackButton = (onClick?: () => void) => {
+    if (onClick) {
+      backButton.offClick(onClick)
+    }
+    backButton.hide()
+    backButton.isVisible()
+  }
+
   const showMainButton = (text: string, onClick: () => void) => {
     if (!mainButton.isMounted() && mainButton.mount.isAvailable()) {
       mainButton.mount()
@@ -76,6 +98,8 @@ export function useTelegram() {
       text,
       isVisible: true,
       isEnabled: true,
+      bgColor: '#5c1126',
+      textColor: '#d5d0d1',
     })
     mainButton.onClick(onClick)
   }
@@ -206,6 +230,8 @@ export function useTelegram() {
     isClosingConfirmationEnabled,
     isVerticalSwipeEnabled,
     initDataRaw: retrieveRawInitData(),
+    showBackButton,
+    hideBackButton,
     showMainButton,
     hideMainButton,
     setMainButtonState,
