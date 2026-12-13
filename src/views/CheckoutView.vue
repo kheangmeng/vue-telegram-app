@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 
+const router = useRouter()
 const {
   triggerHaptic,
   showBackButton,
@@ -29,6 +31,7 @@ onMounted(() => {
   showMainButton(`Pay $12.97`, handleMainButtonClick)
   showBackButton(`Back to menu`, () => {
     triggerHaptic('light')
+    router.go(-1)
   })
 })
 
@@ -69,7 +72,7 @@ const tips = [
         class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
       >
         <!-- COMPONENT: button-icon -->
-        <router-link
+        <!-- <router-link
           to="/list"
           data-component-id="button-icon"
           data-component-type="button"
@@ -79,6 +82,30 @@ const tips = [
           @click="triggerHaptic('light')"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </router-link> -->
+        <router-link
+          to="/"
+          class="flex items-center gap-gutter-md min-w-0"
+          @click="triggerHaptic('light')"
+        >
+          <img
+            src="/Honey Oat Latte.jpg"
+            alt="laCaafee emblem"
+            class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
+          />
+          <div class="flex flex-col min-w-0">
+            <span
+              data-design-text-token="title-lg"
+              class="font-title text-title-lg text-light-on-surface leading-tight"
+              >laCaafee</span
+            >
+            <span
+              id="table-status-text"
+              data-design-text-token="body-sm"
+              class="font-body text-body-sm text-light-on-surface-variant"
+              >Roastery &amp; Bakehouse</span
+            >
+          </div>
         </router-link>
 
         <span

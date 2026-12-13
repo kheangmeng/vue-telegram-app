@@ -1,7 +1,38 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
+import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 
-const { triggerHaptic } = useTelegram()
+const router = useRouter()
+const { triggerHaptic, showBackButton, hideBackButton, showAlert } = useTelegram()
+const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearResult } =
+  useNativeQrScanner()
+
+onMounted(() => {
+  showBackButton(`Back to menu`, () => {
+    triggerHaptic('light')
+    router.go(-1)
+  })
+})
+
+onUnmounted(() => {
+  hideBackButton()
+})
+
+const handleScanQrCode = async () => {
+  triggerHaptic('medium')
+  try {
+    const result = await scanQrCode()
+    if (result) {
+      showAlert(`Scanned QR Code: ${result}`)
+    } else {
+      showAlert('No QR code detected.')
+    }
+  } catch (error) {
+    showAlert(`Error scanning QR code: ${error}`)
+  }
+}
 
 const categories = [
   'Espresso',
@@ -59,11 +90,7 @@ const items = [
       <header
         class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
       >
-        <router-link
-          to="/"
-          class="flex items-center gap-gutter-md min-w-0"
-          @click="triggerHaptic('light')"
-        >
+        <div class="flex items-center gap-gutter-md min-w-0">
           <img
             src="/Honey Oat Latte.jpg"
             alt="laCaafee emblem"
@@ -82,7 +109,7 @@ const items = [
               >Roastery &amp; Bakehouse</span
             >
           </div>
-        </router-link>
+        </div>
 
         <!-- COMPONENT: chip-with-icon -->
         <button
@@ -92,7 +119,7 @@ const items = [
           data-component-variant="with-icon"
           type="button"
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
-          @click="triggerHaptic('medium')"
+          @click="handleScanQrCode"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true"
             >qr_code_scanner</span
@@ -276,7 +303,7 @@ const items = [
           data-component-variant="with-icon"
           type="button"
           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-          @click="triggerHaptic('medium')"
+          @click="handleScanQrCode"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
             >qr_code_scanner</span

@@ -18,6 +18,7 @@ const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearRe
   useNativeQrScanner()
 
 const handleScanQrCode = async () => {
+  triggerHaptic('medium')
   try {
     const result = await scanQrCode()
     if (result) {

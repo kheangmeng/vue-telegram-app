@@ -1,7 +1,38 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
+import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 
-const { triggerHaptic } = useTelegram()
+const router = useRouter()
+const { triggerHaptic, showMainButton, hideMainButton, showBackButton, showAlert } = useTelegram()
+const { scanQrCode } = useNativeQrScanner()
+
+onMounted(() => {
+  showMainButton(`Add to order · $5.75`, () => router.push('/payment'))
+  showBackButton(`Back to menu`, () => {
+    triggerHaptic('light')
+    router.go(-1)
+  })
+})
+
+onUnmounted(() => {
+  hideMainButton()
+})
+
+const handleScanQrCode = async () => {
+  triggerHaptic('medium')
+  try {
+    const result = await scanQrCode()
+    if (result) {
+      showAlert(`Scanned QR Code: ${result}`)
+    } else {
+      showAlert('No QR code detected.')
+    }
+  } catch (error) {
+    showAlert(`Error scanning QR code: ${error}`)
+  }
+}
 </script>
 
 <template>
@@ -14,8 +45,7 @@ const { triggerHaptic } = useTelegram()
       <header
         class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
       >
-        <!-- COMPONENT: button-icon -->
-        <router-link
+        <!-- <router-link
           to="/list"
           data-component-id="button-icon"
           data-component-type="button"
@@ -25,6 +55,30 @@ const { triggerHaptic } = useTelegram()
           @click="triggerHaptic('light')"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </router-link> -->
+        <router-link
+          to="/"
+          class="flex items-center gap-gutter-md min-w-0"
+          @click="triggerHaptic('light')"
+        >
+          <img
+            src="/Honey Oat Latte.jpg"
+            alt="laCaafee emblem"
+            class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
+          />
+          <div class="flex flex-col min-w-0">
+            <span
+              data-design-text-token="title-lg"
+              class="font-title text-title-lg text-light-on-surface leading-tight"
+              >laCaafee</span
+            >
+            <span
+              id="table-status-text"
+              data-design-text-token="body-sm"
+              class="font-body text-body-sm text-light-on-surface-variant"
+              >Roastery &amp; Bakehouse</span
+            >
+          </div>
         </router-link>
 
         <span
@@ -41,7 +95,7 @@ const { triggerHaptic } = useTelegram()
           data-component-variant="with-icon"
           type="button"
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
-          @click="triggerHaptic('medium')"
+          @click="handleScanQrCode"
         >
           <span class="material-symbols-outlined text-title-md" aria-hidden="true"
             >qr_code_scanner</span
@@ -339,7 +393,7 @@ const { triggerHaptic } = useTelegram()
             </button>
           </div>
 
-          <router-link to="/checkout">
+          <!-- <router-link to="/checkout">
             <button
               id="add-to-order-btn"
               data-component-id="button-primary"
@@ -356,7 +410,7 @@ const { triggerHaptic } = useTelegram()
                 >Add to order · $5.75</span
               >
             </button>
-          </router-link>
+          </router-link> -->
         </div>
       </footer>
 
