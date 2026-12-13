@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useTelegram } from '../composables/useTelegram'
+import { useTelegram, useFullscreenToggle } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 
 const {
@@ -18,6 +18,7 @@ const {
 } = useTelegram()
 const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearResult } =
   useNativeQrScanner()
+const { isFullscreen, canToggleFullscreen, isToggling, toggleFullScreen } = useFullscreenToggle()
 
 const handleScanQrCode = async () => {
   triggerHaptic('medium')
@@ -117,10 +118,6 @@ const handleClose = async () => {
           </header>
           <router-link to="/list" @click="triggerHaptic('light')">
             <button
-              id="header-scan-btn"
-              data-component-id="chip-with-icon"
-              data-component-type="chip"
-              data-component-variant="with-icon"
               type="button"
               class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             >
@@ -134,10 +131,6 @@ const handleClose = async () => {
             </button>
           </router-link>
           <button
-            id="header-scan-btn"
-            data-component-id="chip-with-icon"
-            data-component-type="chip"
-            data-component-variant="with-icon"
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="handleClose"
@@ -151,10 +144,6 @@ const handleClose = async () => {
             >
           </button>
           <button
-            id="header-scan-btn"
-            data-component-id="chip-with-icon"
-            data-component-type="chip"
-            data-component-variant="with-icon"
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="toggleSwipe"
@@ -169,10 +158,6 @@ const handleClose = async () => {
             </span>
           </button>
           <button
-            id="header-scan-btn"
-            data-component-id="chip-with-icon"
-            data-component-type="chip"
-            data-component-variant="with-icon"
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="enableFullScreen"
@@ -187,10 +172,6 @@ const handleClose = async () => {
           </button>
 
           <button
-            id="header-scan-btn"
-            data-component-id="chip-with-icon"
-            data-component-type="chip"
-            data-component-variant="with-icon"
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="exitFullScreen"
@@ -202,6 +183,15 @@ const handleClose = async () => {
               class="text-label-md font-label"
               >Exit Full screen</span
             >
+          </button>
+          <button
+            type="button"
+            class="fullscreen-btn"
+            :aria-pressed="Boolean(isFullscreen)"
+            :disabled="isToggling || !canToggleFullscreen"
+            @click="toggleFullScreen"
+          >
+            {{ isToggling ? 'Updating...' : isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen' }}
           </button>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import {
   init,
   retrieveLaunchParams,
@@ -285,5 +285,84 @@ export function useTelegram() {
     confirmAndCloseWebApp,
     enableFullScreen,
     exitFullScreen,
+  }
+}
+
+type ViewportFullscreenControl = {
+  isMounted?: () => boolean
+  mount?: () => Promise<void>
+  bindCssVars?: { isAvailable?: () => boolean; (): void }
+  expand?: { isAvailable?: () => boolean; (): void }
+  requestFullscreen?: { isAvailable?: () => boolean; (): Promise<void> }
+  exitFullscreen?: { isAvailable?: () => boolean; (): Promise<void> }
+  isFullscreen?: unknown
+}
+
+const vp = viewport as unknown as ViewportFullscreenControl
+
+export function useFullscreenToggle() {
+  const isToggling = ref(false)
+  const errorMessage = ref<string | null>(null)
+
+  // Convert SDK signal into a reactive Vue ref
+  const isFullscreen = vp.isFullscreen
+    ? useSignal(vp.isFullscreen as Parameters<typeof useSignal>[0])
+    : ref(false)
+
+  const canToggleFullscreen = Boolean(
+    vp.requestFullscreen?.isAvailable?.() || vp.exitFullscreen?.isAvailable?.(),
+  )
+
+  const ensureViewportReady = async () => {
+    if (!vp.isMounted?.() && typeof vp.mount === 'function') {
+      await vp.mount()
+    }
+    if (vp.bindCssVars?.isAvailable?.()) {
+      vp.bindCssVars()
+    }
+  }
+
+  const setFullScreen = async (enable: boolean) => {
+    if (isToggling.value) return
+    isToggling.value = true
+    errorMessage.value = null
+
+    try {
+      await ensureViewportReady()
+
+      if (enable) {
+        if (vp.expand?.isAvailable?.()) {
+          vp.expand()
+        }
+        if (vp.requestFullscreen?.isAvailable?.()) {
+          await vp.requestFullscreen()
+        } else {
+          errorMessage.value = 'Fullscreen mode is not supported on this client.'
+        }
+      } else {
+        if (vp.exitFullscreen?.isAvailable?.()) {
+          await vp.exitFullscreen()
+        } else {
+          errorMessage.value = 'Exiting fullscreen is not supported on this client.'
+        }
+      }
+    } catch (err) {
+      errorMessage.value = err instanceof Error ? err.message : 'Unable to change fullscreen mode.'
+    } finally {
+      isToggling.value = false
+    }
+  }
+
+  const toggleFullScreen = async () => {
+    await setFullScreen(!isFullscreen.value)
+  }
+
+  return {
+    isFullscreen,
+    canToggleFullscreen,
+    isToggling,
+    errorMessage,
+    setFullScreen,
+    toggleFullScreen,
   }
 }
