@@ -104,12 +104,12 @@ const handleClose = async () => {
               v-if="user?.photo_url"
               :src="user?.photo_url"
               :alt="user?.username"
-              class="flex items-center justify-center text-light-on-surface-variant text-3xl w-24 h-24 rounded-full object-cover border border-light-outline-variant"
+              class="flex items-center justify-center text-light-on-surface-variant text-3xl w-10 h-10 rounded-full object-cover border border-light-outline-variant"
             />
             <div
               v-else
               alt="user profile"
-              class="flex items-center justify-center text-light-on-surface-variant text-3xl w-24 h-24 rounded-full object-cover border border-light-outline-variant"
+              class="flex items-center justify-center text-light-on-surface-variant text-3xl w-10 h-10 rounded-full object-cover border border-light-outline-variant"
             >
               {{ user?.first_name?.[0] }} {{ user?.last_name?.[0] }}
             </div>
@@ -140,7 +140,7 @@ const handleClose = async () => {
           class="flex flex-col items-center justify-center gap-gutter-md px-page-margin py-gutter-lg"
         >
           <header>
-            <h1 class="text-light-on-surface">Welcome, {{ user?.first_name || 'Guest' }}!</h1>
+            <h1 class="text-light-on-surface">Welcome, {{ user?.last_name || 'Guest' }}!</h1>
             <p class="text-light-on-surface">You can order from here</p>
             <h3 class="text-light-on-surface">
               <strong>Table:</strong> {{ scannedValue || 'None' }}
@@ -160,7 +160,7 @@ const handleClose = async () => {
               >
             </button>
           </router-link>
-          <button
+          <!-- <button
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="handleClose"
@@ -222,7 +222,7 @@ const handleClose = async () => {
             @click="toggleFullScreen"
           >
             {{ isToggling ? 'Updating...' : isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen' }}
-          </button>
+          </button> -->
         </div>
       </div>
       <div class="fixed bottom-gutter-lg right-gutter-lg z-30">
