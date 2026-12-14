@@ -76,11 +76,11 @@ const handleScanQrCode = async () => {
           </div>
         </router-link>
 
-        <span
+        <!-- <span
           data-design-text-token="title-md"
-          class="font-body text-title-md text-light-on-surface"
+          class="font-body text-title-md text-light-on-surface-variant"
           >Drink Details</span
-        >
+        > -->
 
         <!-- COMPONENT: chip-with-icon -->
         <button

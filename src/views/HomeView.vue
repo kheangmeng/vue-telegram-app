@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useTelegram, useFullscreenToggle } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 
@@ -9,8 +10,8 @@ const {
   enableVerticalSwipes,
   disableVerticalSwipes,
   colorScheme,
-  showMainButton,
-  hideMainButton,
+  showSettingsButton,
+  hideSettingsButton,
   triggerHaptic,
   showAlert,
   enableFullScreen,
@@ -20,6 +21,20 @@ const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearRe
   useNativeQrScanner()
 const { isFullscreen, canToggleFullscreen, isToggling, toggleFullScreen } = useFullscreenToggle()
 
+const isSettingsOpen = ref(false)
+
+const handleSettingsClick = () => {
+  triggerHaptic('light')
+  isSettingsOpen.value = true
+}
+
+onMounted(() => {
+  showSettingsButton(handleSettingsClick)
+})
+
+onUnmounted(() => {
+  hideSettingsButton(handleSettingsClick)
+})
 const handleScanQrCode = async () => {
   triggerHaptic('medium')
   try {
@@ -84,7 +99,22 @@ const handleClose = async () => {
               >
             </div>
           </div>
-          <button
+          <router-link to="/profile" class="flex items-center justify-center shrink-0">
+            <img
+              v-if="user?.photo_url"
+              :src="user?.photo_url"
+              :alt="user?.username"
+              class="flex items-center justify-center text-light-on-surface-variant text-3xl w-24 h-24 rounded-full object-cover border border-light-outline-variant"
+            />
+            <div
+              v-else
+              alt="user profile"
+              class="flex items-center justify-center text-light-on-surface-variant text-3xl w-24 h-24 rounded-full object-cover border border-light-outline-variant"
+            >
+              {{ user?.first_name?.[0] }} {{ user?.last_name?.[0] }}
+            </div>
+          </router-link>
+          <!-- <button
             id="header-scan-btn"
             data-component-id="chip-with-icon"
             data-component-type="chip"
@@ -103,7 +133,7 @@ const handleClose = async () => {
               class="text-label-md font-label"
               >Scan Table</span
             >
-          </button>
+          </button> -->
         </header>
 
         <div
@@ -194,6 +224,24 @@ const handleClose = async () => {
             {{ isToggling ? 'Updating...' : isFullscreen ? 'Exit Fullscreen' : 'Enter Fullscreen' }}
           </button>
         </div>
+      </div>
+      <div class="fixed bottom-gutter-lg right-gutter-lg z-30">
+        <button
+          id="fab-scan-btn"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          @click="handleScanQrCode"
+        >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
+            >qr_code_scanner</span
+          >
+          <span data-design-text-token="label-lg" class="text-label-lg font-label"
+            >Scan table QR</span
+          >
+        </button>
       </div>
     </body>
   </main>

@@ -26,7 +26,26 @@ body,
   color: var(--tg-theme-text-color, #111827);
   overflow-x: hidden;
 }
+.mobile-body {
+  overflow: hidden;
+  height: 100vh;
+}
 
+.mobile-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: red;
+}
+
+.mobile-content {
+  height: calc(100% + 1px);
+  background: green;
+}
 .container {
   box-sizing: border-box;
   width: 100%;

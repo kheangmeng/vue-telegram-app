@@ -110,12 +110,12 @@ const tips = [
 
         <span
           data-design-text-token="title-md"
-          class="font-body text-title-md text-light-on-surface"
+          class="font-body text-title-md text-light-on-surface-variant"
           >Your Order</span
         >
 
         <!-- COMPONENT: chip-with-icon -->
-        <button
+        <!-- <button
           id="checkout-scan-btn"
           data-component-id="chip-with-icon"
           data-component-type="chip"
@@ -133,7 +133,7 @@ const tips = [
             class="text-label-md font-label"
             >Table 04</span
           >
-        </button>
+        </button> -->
       </header>
 
       <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">

@@ -8,6 +8,7 @@ import {
   themeParams,
   backButton,
   mainButton,
+  settingsButton,
   hapticFeedback,
   popup,
   retrieveRawInitData,
@@ -69,6 +70,10 @@ export function useTelegram() {
 
     if (backButton.mount.isAvailable() && !backButton.isMounted()) {
       backButton.mount()
+    }
+
+    if (settingsButton.mount.isAvailable() && !settingsButton.isMounted()) {
+      settingsButton.mount()
     }
 
     if (mainButton.mount.isAvailable() && !mainButton.isMounted()) {
@@ -149,6 +154,29 @@ export function useTelegram() {
       mainButton.offClick(onClick)
     }
     mainButton.setParams({ isVisible: false })
+  }
+
+  const showSettingsButton = (onClick: () => void) => {
+    try {
+      if (!settingsButton.isMounted?.() && typeof settingsButton.mount === 'function') {
+        settingsButton.mount()
+      }
+      settingsButton.onClick?.(onClick)
+      settingsButton.show?.()
+    } catch {
+      // Ignore when unavailable in current client or mock environment
+    }
+  }
+
+  const hideSettingsButton = (onClick?: () => void) => {
+    try {
+      if (onClick) {
+        settingsButton.offClick?.(onClick)
+      }
+      settingsButton.hide?.()
+    } catch {
+      // Ignore when unavailable in current client or mock environment
+    }
   }
 
   const triggerHaptic = (style: 'light' | 'medium' | 'heavy' = 'medium') => {
@@ -270,6 +298,8 @@ export function useTelegram() {
     isClosingConfirmationEnabled,
     isVerticalSwipeEnabled,
     initDataRaw: retrieveRawInitData(),
+    showSettingsButton,
+    hideSettingsButton,
     showBackButton,
     hideBackButton,
     showMainButton,
