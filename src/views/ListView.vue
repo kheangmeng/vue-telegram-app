@@ -51,31 +51,31 @@ const items = [
     name: 'Velvet Cortado',
     price: '$5.75',
     desc: 'Equal parts double ristretto and silky textured milk.',
-    img: '/Velvet Cortado.jpg',
+    img: 'Velvet Cortado.jpg',
   },
   {
     name: 'Espresso Tonic',
     price: '$5.50',
     desc: 'Chilled single-origin espresso, botanical tonic, citrus.',
-    img: '/Espresso Tonic.jpg',
+    img: 'Espresso Tonic.jpg',
   },
   {
     name: 'Uji Oat Matcha',
     price: '$6.00',
     desc: 'First-harvest Kyoto green tea whisked over cold oat milk.',
-    img: '/Uji Oat Matcha.jpg',
+    img: 'Uji Oat Matcha.jpg',
   },
   {
     name: 'Almond Croissant',
     price: '$4.75',
     desc: 'Twice-baked butter pastry with frangipane and almonds.',
-    img: '/Almond Croissant.jpg',
+    img: 'Almond Croissant.jpg',
   },
   {
     name: 'Cardamom Knot',
     price: '$4.25',
     desc: 'Hand-braided Swedish brioche with crushed cardamom pods.',
-    img: '/Cardamom Knot.jpg',
+    img: 'Cardamom Knot.jpg',
   },
 ]
 </script>
@@ -263,7 +263,7 @@ const items = [
               @click="triggerHaptic('light')"
             >
               <img
-                :src="item.img"
+                :src="`/${item.img}`"
                 :alt="item.name"
                 class="w-20 h-20 rounded-sm object-cover shrink-0"
               />

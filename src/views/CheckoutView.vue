@@ -9,6 +9,8 @@ const {
   showBackButton,
   showMainButton,
   hideMainButton,
+  showSecondaryButton,
+  hideSecondaryButton,
   setMainButtonState,
   showAlert,
 } = useTelegram()
@@ -17,7 +19,7 @@ const isSubmitting = ref(false)
 const handleMainButtonClick = async () => {
   if (isSubmitting.value) return
   isSubmitting.value = true
-  triggerHaptic('medium')
+  triggerHaptic('soft')
   setMainButtonState({ isEnabled: false, isLoaderVisible: true })
 
   try {
@@ -27,16 +29,22 @@ const handleMainButtonClick = async () => {
     setMainButtonState({ isEnabled: true, isLoaderVisible: false })
   }
 }
+const handleSecondaryButtonClick = async () => {
+  triggerHaptic('rigid')
+  await showAlert(`Cancelled item(s).`)
+}
 onMounted(() => {
   showMainButton(`Pay $12.97`, handleMainButtonClick)
   showBackButton(`Back to menu`, () => {
     triggerHaptic('light')
     router.go(-1)
   })
+  showSecondaryButton(`Cancel`, handleSecondaryButtonClick)
 })
 
 onUnmounted(() => {
   hideMainButton(handleMainButtonClick)
+  hideSecondaryButton(handleSecondaryButtonClick)
 })
 
 const orderItems = [
@@ -44,13 +52,13 @@ const orderItems = [
     name: 'Honey Oat Latte',
     desc: '12 oz · Barista Oat',
     price: '$5.75',
-    img: '/Honey Oat Latte.jpg',
+    img: 'Honey Oat Latte.jpg',
   },
   {
     name: 'Almond Croissant',
     desc: 'Warmed · Flaked Almonds',
     price: '$4.75',
-    img: '/Almond Croissant.jpg',
+    img: 'Almond Croissant.jpg',
   },
 ]
 const tips = [
@@ -215,7 +223,7 @@ const tips = [
               data-unit-price="5.75"
             >
               <img
-                :src="item.img"
+                :src="`/${item.img}`"
                 alt="Honey Oat Latte"
                 class="w-16 h-16 rounded-sm object-cover shrink-0"
               />

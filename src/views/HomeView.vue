@@ -13,6 +13,8 @@ const {
   showSettingsButton,
   hideSettingsButton,
   triggerHaptic,
+  triggerHapticNotify,
+  triggerHapticSelect,
   showAlert,
   enableFullScreen,
   exitFullScreen,
@@ -160,6 +162,48 @@ const handleClose = async () => {
               >
             </button>
           </router-link>
+          <button
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="triggerHaptic('rigid')"
+          >
+            rigid
+          </button>
+          <button
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="triggerHaptic('soft')"
+          >
+            soft
+          </button>
+          <button
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="triggerHapticNotify('error')"
+          >
+            error
+          </button>
+          <button
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="triggerHapticNotify('success')"
+          >
+            success
+          </button>
+          <button
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="triggerHapticNotify('warning')"
+          >
+            warning
+          </button>
+          <button
+            type="button"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
+            @click="triggerHapticSelect()"
+          >
+            triggerHapticSelect
+          </button>
           <!-- <button
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"

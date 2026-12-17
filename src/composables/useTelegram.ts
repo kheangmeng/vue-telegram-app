@@ -8,6 +8,7 @@ import {
   themeParams,
   backButton,
   mainButton,
+  secondaryButton,
   settingsButton,
   hapticFeedback,
   popup,
@@ -78,6 +79,10 @@ export function useTelegram() {
 
     if (mainButton.mount.isAvailable() && !mainButton.isMounted()) {
       mainButton.mount()
+    }
+
+    if (secondaryButton.mount.isAvailable() && !secondaryButton.isMounted()) {
+      secondaryButton.mount()
     }
 
     if (closingBehavior.mount.isAvailable() && !closingBehavior.isMounted()) {
@@ -156,6 +161,27 @@ export function useTelegram() {
     mainButton.setParams({ isVisible: false })
   }
 
+  const showSecondaryButton = (text: string, onClick: () => void) => {
+    if (!secondaryButton.isMounted() && secondaryButton.mount.isAvailable()) {
+      secondaryButton.mount()
+    }
+    secondaryButton.setParams({
+      text,
+      isVisible: true,
+      isEnabled: true,
+      bgColor: '#9ef61a',
+      textColor: '#000000',
+    })
+    secondaryButton.onClick(onClick)
+  }
+
+  const hideSecondaryButton = (onClick?: () => void) => {
+    if (onClick) {
+      secondaryButton.offClick(onClick)
+    }
+    secondaryButton.setParams({ isVisible: false })
+  }
+
   const showSettingsButton = (onClick: () => void) => {
     try {
       if (!settingsButton.isMounted?.() && typeof settingsButton.mount === 'function') {
@@ -179,9 +205,21 @@ export function useTelegram() {
     }
   }
 
-  const triggerHaptic = (style: 'light' | 'medium' | 'heavy' = 'medium') => {
+  const triggerHaptic = (style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft' = 'medium') => {
     if (hapticFeedback.impactOccurred.isAvailable()) {
       hapticFeedback.impactOccurred(style)
+    }
+  }
+
+  const triggerHapticNotify = (style: 'error' | 'success' | 'warning' = 'success') => {
+    if (hapticFeedback.notificationOccurred.isAvailable()) {
+      hapticFeedback.notificationOccurred(style)
+    }
+  }
+
+  const triggerHapticSelect = () => {
+    if (hapticFeedback.selectionChanged.isAvailable()) {
+      hapticFeedback.selectionChanged()
     }
   }
 
@@ -304,8 +342,12 @@ export function useTelegram() {
     hideBackButton,
     showMainButton,
     hideMainButton,
+    showSecondaryButton,
+    hideSecondaryButton,
     setMainButtonState,
     triggerHaptic,
+    triggerHapticNotify,
+    triggerHapticSelect,
     showAlert,
     enableClosingConfirmation,
     disableClosingConfirmation,
