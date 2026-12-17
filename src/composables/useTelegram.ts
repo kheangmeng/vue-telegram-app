@@ -169,8 +169,8 @@ export function useTelegram() {
       text,
       isVisible: true,
       isEnabled: true,
-      bgColor: '#9ef61a',
-      textColor: '#000000',
+      bgColor: '#c9c9c9',
+      textColor: '#606060',
     })
     secondaryButton.onClick(onClick)
   }

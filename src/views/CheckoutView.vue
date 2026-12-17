@@ -7,6 +7,7 @@ import { useTelegram } from '../composables/useTelegram'
 const router = useRouter()
 const {
   triggerHaptic,
+  triggerHapticNotify,
   showBackButton,
   showMainButton,
   hideMainButton,
@@ -42,6 +43,8 @@ const handleMainButtonClick = async () => {
 
   try {
     await showAlert(`Submitted item(s).`)
+    triggerHapticNotify('success')
+    router.push('/payment-success')
   } finally {
     isSubmitting.value = false
     setMainButtonState({ isEnabled: true, isLoaderVisible: false })
