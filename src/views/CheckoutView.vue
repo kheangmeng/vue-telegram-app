@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { useBiometry } from '../composables/useBiometry'
 import { useTelegram } from '../composables/useTelegram'
 
 const router = useRouter()
@@ -14,12 +15,29 @@ const {
   setMainButtonState,
   showAlert,
 } = useTelegram()
+const {
+  isAvailable,
+  biometryType,
+  isAccessGranted,
+  isBusy,
+  statusMessage,
+  errorMessage,
+  authToken,
+  authenticate,
+  openBiometrySettings,
+} = useBiometry()
 const isSubmitting = ref(false)
 
+const handleAuth = async () => {
+  triggerHaptic('soft')
+  const res = await authenticate('Verify your identity')
+  if (res?.status === 'authorized') {
+    handleMainButtonClick()
+  }
+}
 const handleMainButtonClick = async () => {
   if (isSubmitting.value) return
   isSubmitting.value = true
-  triggerHaptic('soft')
   setMainButtonState({ isEnabled: false, isLoaderVisible: true })
 
   try {
@@ -34,7 +52,7 @@ const handleSecondaryButtonClick = async () => {
   await showAlert(`Cancelled item(s).`)
 }
 onMounted(() => {
-  showMainButton(`Pay $12.97`, handleMainButtonClick)
+  showMainButton(`Pay $12.97`, handleAuth)
   showBackButton(`Back to menu`, () => {
     triggerHaptic('light')
     router.go(-1)
@@ -43,7 +61,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
-  hideMainButton(handleMainButtonClick)
+  hideMainButton(handleAuth)
   hideSecondaryButton(handleSecondaryButtonClick)
 })
 
@@ -486,6 +504,7 @@ const tips = [
           >Order sent to laCaafee bar · Table 04</span
         >
       </div>
+      <p v-if="errorMessage" class="error-text">{{ errorMessage }}</p>
     </div>
   </body>
 </template>

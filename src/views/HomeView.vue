@@ -2,7 +2,6 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useTelegram, useFullscreenToggle } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
-import BiometryCard from '../components/BiometryCard.vue'
 
 const {
   user,
@@ -205,7 +204,6 @@ const handleClose = async () => {
           >
             triggerHapticSelect
           </button>
-          <BiometryCard />
           <!-- <button
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
