@@ -204,13 +204,12 @@ const handleClose = async () => {
             @click="triggerHapticSelect()"
           >
             triggerHapticSelect
-          </button> -->
-          <!-- <button
+          </button>
+          <button
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="handleClose"
           >
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
             <span
               id="header-scan-label"
               data-design-text-token="label-md"
@@ -223,7 +222,6 @@ const handleClose = async () => {
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="toggleSwipe"
           >
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
             <span
               id="header-scan-label"
               data-design-text-token="label-md"
@@ -237,7 +235,6 @@ const handleClose = async () => {
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="enableFullScreen"
           >
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
             <span
               id="header-scan-label"
               data-design-text-token="label-md"
@@ -251,7 +248,6 @@ const handleClose = async () => {
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="exitFullScreen"
           >
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
             <span
               id="header-scan-label"
               data-design-text-token="label-md"
@@ -261,7 +257,7 @@ const handleClose = async () => {
           </button>
           <button
             type="button"
-            class="fullscreen-btn"
+            class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             :aria-pressed="Boolean(isFullscreen)"
             :disabled="isToggling || !canToggleFullscreen"
             @click="toggleFullScreen"
@@ -278,7 +274,7 @@ const handleClose = async () => {
           data-component-variant="with-icon"
           type="button"
           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-          @click="toggleFullScreen"
+          @click="exitFullScreen"
         >
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
             fullscreen_exit
