@@ -10,7 +10,7 @@ const { triggerHaptic, showMainButton, hideMainButton } = useTelegram()
 onMounted(() => {
   showMainButton(`Back to menu`, () => {
     triggerHaptic('soft')
-    router.go(-1)
+    router.push('/list')
   })
 })
 
