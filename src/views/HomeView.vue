@@ -270,8 +270,9 @@ const handleClose = async () => {
           </button> -->
         </div>
       </div>
-      <div v-if="!isFullscreen" class="fixed bottom-gutter-lg right-gutter-lg z-30">
+      <div class="flex items-center gap-2 fixed bottom-gutter-lg right-gutter-lg z-30">
         <button
+          v-if="isFullscreen"
           data-component-id="button-with-icon"
           data-component-type="button"
           data-component-variant="with-icon"
@@ -279,12 +280,13 @@ const handleClose = async () => {
           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           @click="toggleFullScreen"
         >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
+            fullscreen_exit
+          </span>
           <span data-design-text-token="label-lg" class="text-label-lg font-label">
             Exit Fullscreen
           </span>
         </button>
-      </div>
-      <div class="fixed bottom-gutter-lg right-gutter-lg z-30">
         <button
           data-component-id="button-with-icon"
           data-component-type="button"
@@ -293,9 +295,9 @@ const handleClose = async () => {
           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           @click="handleScanQrCode"
         >
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
-            >qr_code_scanner</span
-          >
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
+            qr_code_scanner
+          </span>
           <span data-design-text-token="label-lg" class="text-label-lg font-label"
             >Scan table QR</span
           >
