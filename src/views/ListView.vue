@@ -3,6 +3,7 @@ import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
+import { publicAssetUrl } from '../utils/assets'
 
 const router = useRouter()
 const { triggerHaptic, showBackButton, hideBackButton, showAlert } = useTelegram()
@@ -92,7 +93,7 @@ const items = [
       >
         <div class="flex items-center gap-gutter-md min-w-0">
           <img
-            src="/Honey Oat Latte.jpg"
+            :src="publicAssetUrl('Honey Oat Latte.jpg')"
             alt="laCaafee emblem"
             class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
           />
@@ -184,7 +185,7 @@ const items = [
               class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
             >
               <img
-                src="/Honey Oat Latte.jpg"
+                :src="publicAssetUrl('Honey Oat Latte.jpg')"
                 alt="Honey Oat Latte with rosetta art"
                 class="w-full h-44 object-cover"
               />
@@ -263,7 +264,7 @@ const items = [
               @click="triggerHaptic('light')"
             >
               <img
-                :src="`/${item.img}`"
+                :src="publicAssetUrl(item.img)"
                 :alt="item.name"
                 class="w-20 h-20 rounded-sm object-cover shrink-0"
               />

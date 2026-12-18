@@ -3,6 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useBiometry } from '../composables/useBiometry'
 import { useTelegram } from '../composables/useTelegram'
+import { publicAssetUrl } from '../utils/assets'
 
 const router = useRouter()
 const {
@@ -42,7 +43,7 @@ const handleMainButtonClick = async () => {
   setMainButtonState({ isEnabled: false, isLoaderVisible: true })
 
   try {
-    await showAlert(`Submitted item(s).`)
+    // await showAlert(`Submitted item(s).`)
     triggerHapticNotify('success')
     router.push('/payment-success')
   } finally {
@@ -58,7 +59,7 @@ onMounted(() => {
   showMainButton(`Pay $12.97`, handleAuth)
   showBackButton(`Back to menu`, () => {
     triggerHaptic('light')
-    router.go(-1)
+    router.push('/list')
   })
   showSecondaryButton(`Cancel`, handleSecondaryButtonClick)
 })
@@ -118,7 +119,7 @@ const tips = [
           @click="triggerHaptic('light')"
         >
           <img
-            src="/Honey Oat Latte.jpg"
+            :src="publicAssetUrl('Honey Oat Latte.jpg')"
             alt="laCaafee emblem"
             class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
           />
@@ -244,7 +245,7 @@ const tips = [
               data-unit-price="5.75"
             >
               <img
-                :src="`/${item.img}`"
+                :src="publicAssetUrl(item.img)"
                 alt="Honey Oat Latte"
                 class="w-16 h-16 rounded-sm object-cover shrink-0"
               />

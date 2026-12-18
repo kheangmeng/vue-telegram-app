@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
+import { publicAssetUrl } from '../utils/assets'
 
 const router = useRouter()
 const { triggerHaptic, showMainButton, hideMainButton } = useTelegram()
@@ -30,7 +31,7 @@ onUnmounted(() => {
       >
         <div class="flex items-center gap-gutter-md min-w-0">
           <img
-            src="/Honey Oat Latte.jpg"
+            :src="publicAssetUrl('Honey Oat Latte.jpg')"
             alt="laCaafee emblem"
             class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
           />

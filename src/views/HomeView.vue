@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useTelegram, useFullscreenToggle } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
+import { publicAssetUrl } from '../utils/assets'
 
 const {
   user,
@@ -83,7 +84,7 @@ const handleClose = async () => {
         >
           <div class="flex items-center gap-gutter-md min-w-0">
             <img
-              src="/Honey Oat Latte.jpg"
+              :src="publicAssetUrl('Honey Oat Latte.jpg')"
               alt="laCaafee emblem"
               class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
             />
@@ -162,7 +163,7 @@ const handleClose = async () => {
               >
             </button>
           </router-link>
-          <button
+          <!-- <button
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             @click="triggerHaptic('rigid')"
@@ -203,7 +204,7 @@ const handleClose = async () => {
             @click="triggerHapticSelect()"
           >
             triggerHapticSelect
-          </button>
+          </button> -->
           <!-- <button
             type="button"
             class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"

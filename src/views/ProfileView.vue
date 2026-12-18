@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
+import { publicAssetUrl } from '../utils/assets'
 
 const { user, triggerHaptic, showAlert } = useTelegram()
 const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearResult } =
@@ -35,7 +36,7 @@ const handleScanQrCode = async () => {
           @click="triggerHaptic('light')"
         >
           <img
-            src="/Honey Oat Latte.jpg"
+            :src="publicAssetUrl('Honey Oat Latte.jpg')"
             alt="laCaafee emblem"
             class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
           />
@@ -257,7 +258,7 @@ const handleScanQrCode = async () => {
             @click="triggerHaptic('medium')"
           >
             <img
-              src="/Honey Oat Latte.jpg"
+              :src="publicAssetUrl('Honey Oat Latte.jpg')"
               alt="Honey Oat Latte"
               class="w-16 h-16 rounded-sm object-cover shrink-0"
             />

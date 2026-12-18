@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
+import { publicAssetUrl } from '../utils/assets'
 
 const router = useRouter()
 const { triggerHaptic, showBackButton, showAlert } = useTelegram()
@@ -57,7 +58,7 @@ const handleScanQrCode = async () => {
           @click="triggerHaptic('light')"
         >
           <img
-            src="/Honey Oat Latte.jpg"
+            :src="publicAssetUrl('Honey Oat Latte.jpg')"
             alt="laCaafee emblem"
             class="w-10 h-10 rounded-full object-cover border border-light-outline-variant shrink-0"
           />
@@ -110,7 +111,7 @@ const handleScanQrCode = async () => {
           class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest"
         >
           <img
-            src="/Honey Oat Latte.jpg"
+            :src="publicAssetUrl('Honey Oat Latte.jpg')"
             alt="Honey Oat Latte in ceramic cup"
             class="w-full h-60 object-cover"
           />
