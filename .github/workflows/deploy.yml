@@ -30,6 +30,11 @@ jobs:
         run: vp run build
         env:
           NODE_ENV: production
+      - name: Prevent 404 on SPA routes
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
