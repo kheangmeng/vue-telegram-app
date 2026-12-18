@@ -227,7 +227,7 @@ const tips = [
               Order Items
             </h2>
             <router-link
-              to="/history"
+              to="/list"
               class="text-light-primary hover:underline"
               @click="triggerHaptic('light')"
             >

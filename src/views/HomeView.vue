@@ -146,7 +146,7 @@ const handleClose = async () => {
             <h1 class="text-light-on-surface">Welcome, {{ user?.last_name || 'Guest' }}!</h1>
             <p class="text-light-on-surface">You can order from here</p>
             <h3 class="text-light-on-surface">
-              <strong>Table:</strong> {{ scannedValue || 'None' }}
+              Table: <span class="font-bold">{{ scannedValue || 'None' }}</span>
             </h3>
           </header>
           <router-link to="/list" @click="triggerHaptic('light')">
@@ -270,9 +270,22 @@ const handleClose = async () => {
           </button> -->
         </div>
       </div>
+      <div v-if="!isFullscreen" class="fixed bottom-gutter-lg right-gutter-lg z-30">
+        <button
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          type="button"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+          @click="toggleFullScreen"
+        >
+          <span data-design-text-token="label-lg" class="text-label-lg font-label">
+            Exit Fullscreen
+          </span>
+        </button>
+      </div>
       <div class="fixed bottom-gutter-lg right-gutter-lg z-30">
         <button
-          id="fab-scan-btn"
           data-component-id="button-with-icon"
           data-component-type="button"
           data-component-variant="with-icon"

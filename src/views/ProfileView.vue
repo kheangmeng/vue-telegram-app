@@ -284,7 +284,7 @@ const handleScanQrCode = async () => {
               </p>
             </div>
           </router-link>
-          <router-link to="/list" class="text-light-primary hover:underline">
+          <router-link to="/history" class="text-light-primary hover:underline">
             <span data-design-text-token="label-md" class="font-label text-label-md">
               View More
             </span>
