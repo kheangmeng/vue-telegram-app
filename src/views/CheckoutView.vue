@@ -10,6 +10,7 @@ const {
   triggerHaptic,
   triggerHapticNotify,
   showBackButton,
+  hideBackButton,
   showMainButton,
   hideMainButton,
   showSecondaryButton,
@@ -33,6 +34,9 @@ const isSubmitting = ref(false)
 const handleAuth = async () => {
   triggerHaptic('soft')
   const res = await authenticate('Verify your identity')
+  if (errorMessage.value) {
+    return showAlert(errorMessage.value)
+  }
   if (res?.status === 'authorized') {
     handleMainButtonClick()
   }
@@ -43,9 +47,8 @@ const handleMainButtonClick = async () => {
   setMainButtonState({ isEnabled: false, isLoaderVisible: true })
 
   try {
-    // await showAlert(`Submitted item(s).`)
     triggerHapticNotify('success')
-    router.push('/payment-success')
+    router.replace('/payment-success')
   } finally {
     isSubmitting.value = false
     setMainButtonState({ isEnabled: true, isLoaderVisible: false })
@@ -53,13 +56,13 @@ const handleMainButtonClick = async () => {
 }
 const handleSecondaryButtonClick = async () => {
   triggerHaptic('rigid')
-  await showAlert(`Cancelled item(s).`)
+  router.push('/list')
 }
 onMounted(() => {
   showMainButton(`Pay $12.97`, handleAuth)
-  showBackButton(`Back to menu`, () => {
+  showBackButton(`Back`, () => {
     triggerHaptic('light')
-    router.push('/list')
+    router.go(-1)
   })
   showSecondaryButton(`Cancel`, handleSecondaryButtonClick)
 })
@@ -67,6 +70,7 @@ onMounted(() => {
 onUnmounted(() => {
   hideMainButton(handleAuth)
   hideSecondaryButton(handleSecondaryButtonClick)
+  hideBackButton()
 })
 
 const orderItems = [
@@ -508,7 +512,6 @@ const tips = [
           >Order sent to laCaafee bar · Table 04</span
         >
       </div>
-      <p v-if="errorMessage" class="error-text">{{ errorMessage }}</p>
     </div>
   </body>
 </template>

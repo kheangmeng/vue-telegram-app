@@ -1,19 +1,22 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 import { publicAssetUrl } from '../utils/assets'
 
 const router = useRouter()
-const { triggerHaptic, showBackButton, showAlert } = useTelegram()
+const { triggerHaptic, showBackButton, hideBackButton, showAlert } = useTelegram()
 const { scanQrCode } = useNativeQrScanner()
 
 onMounted(() => {
-  showBackButton(`Back to menu`, () => {
+  showBackButton(`Back`, () => {
     triggerHaptic('light')
     router.go(-1)
   })
+})
+onUnmounted(() => {
+  hideBackButton()
 })
 
 const handleScanQrCode = async () => {

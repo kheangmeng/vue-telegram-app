@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 import { publicAssetUrl } from '../utils/assets'
 
-const { user, triggerHaptic, showAlert } = useTelegram()
+const router = useRouter()
+const { user, showBackButton, hideBackButton, triggerHaptic, showAlert } = useTelegram()
 const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearResult } =
   useNativeQrScanner()
 const handleScanQrCode = async () => {
@@ -19,6 +22,17 @@ const handleScanQrCode = async () => {
     showAlert(`Error scanning QR code: ${error}`)
   }
 }
+
+onMounted(() => {
+  showBackButton(`Back`, () => {
+    triggerHaptic('light')
+    router.go(-1)
+  })
+})
+
+onUnmounted(() => {
+  hideBackButton()
+})
 </script>
 <template>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">

@@ -1,9 +1,23 @@
 <script setup lang="ts">
+import { onMounted, onUnmounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { formatCurrency } from '../utils/helper'
 import { publicAssetUrl } from '../utils/assets'
 
-const { triggerHaptic } = useTelegram()
+const router = useRouter()
+const { user, showBackButton, hideBackButton, triggerHaptic, showAlert } = useTelegram()
+
+onMounted(() => {
+  showBackButton(`Back`, () => {
+    triggerHaptic('light')
+    router.go(-1)
+  })
+})
+
+onUnmounted(() => {
+  hideBackButton()
+})
 
 const orders = [
   {
@@ -51,7 +65,11 @@ const orders = [
       <header
         class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
       >
-        <div class="flex items-center gap-gutter-md min-w-0">
+        <router-link
+          to="/"
+          class="flex items-center gap-gutter-md min-w-0"
+          @click="triggerHaptic('light')"
+        >
           <img
             :src="publicAssetUrl('Honey Oat Latte.jpg')"
             alt="laCaafee emblem"
@@ -70,7 +88,7 @@ const orders = [
               >Roastery &amp; Bakehouse</span
             >
           </div>
-        </div>
+        </router-link>
 
         <span
           data-design-text-token="title-md"

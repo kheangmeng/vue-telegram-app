@@ -11,7 +11,7 @@ const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearRe
   useNativeQrScanner()
 
 onMounted(() => {
-  showBackButton(`Back to menu`, () => {
+  showBackButton(`Back`, () => {
     triggerHaptic('light')
     router.go(-1)
   })
@@ -91,7 +91,11 @@ const items = [
       <header
         class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md"
       >
-        <div class="flex items-center gap-gutter-md min-w-0">
+        <router-link
+          to="/"
+          class="flex items-center gap-gutter-md min-w-0"
+          @click="triggerHaptic('light')"
+        >
           <img
             :src="publicAssetUrl('Honey Oat Latte.jpg')"
             alt="laCaafee emblem"
@@ -110,7 +114,7 @@ const items = [
               >Roastery &amp; Bakehouse</span
             >
           </div>
-        </div>
+        </router-link>
 
         <!-- COMPONENT: chip-with-icon -->
         <button
