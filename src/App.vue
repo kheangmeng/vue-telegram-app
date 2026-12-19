@@ -1,132 +1,109 @@
 <template>
-  <!-- <main class="container">
-    <header class="card">
-      <h1>Welcome, {{ user?.first_name || 'Guest' }}!</h1>
-      <p class="subtitle">Theme: <strong>{{ colorScheme }}</strong></p>
-      <p v-if="user?.username" class="badge">@{{ user.username }}</p>
-    </header>
+  <AppLoadingScreen :visible="!isAppReady" />
 
-    <section class="card">
-      <h2>Counter Demo</h2>
-      <p class="count">{{ count }}</p>
-      <div class="actions">
-        <button class="btn" @click="increment">+1 Increment</button>
-        <button class="btn secondary" @click="reset">Reset</button>
-      </div>
-    </section>
-  </main> -->
-  <RouterView></RouterView>
+  <div class="relative min-h-dvh overflow-x-hidden bg-light-surface">
+    <RouterView v-slot="{ Component, route }">
+      <Transition :name="transitionName" @before-enter="handlePageBeforeEnter">
+        <component :is="Component" :key="route.fullPath" />
+      </Transition>
+    </RouterView>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue'
-// import { useTelegram } from './composables/useTelegram'
+import { useRouter } from 'vue-router'
+import AppLoadingScreen from './components/AppLoadingScreen.vue'
+import { useAppReady } from './composables/useAppReady'
+import { useNavigationDirection } from './composables/useNavigationDirection'
 
-// const { user, colorScheme, showMainButton, hideMainButton, triggerHaptic, showAlert } =
-//   useTelegram()
+const router = useRouter()
+const { isAppReady } = useAppReady(router)
+const { transitionName } = useNavigationDirection(router)
 
-// const count = ref(0)
-
-// const increment = () => {
-//   count.value++
-//   triggerHaptic('light')
-// }
-
-// const reset = () => {
-//   count.value = 0
-//   triggerHaptic('medium')
-// }
-
-// const handleMainButtonClick = () => {
-//   triggerHaptic('heavy')
-//   void showAlert(`Submitted count: ${count.value}`)
-// }
-
-// onMounted(() => {
-//   showMainButton('Submit Count', handleMainButtonClick)
-// })
-
-// onUnmounted(() => {
-//   hideMainButton(handleMainButtonClick)
-// })
+const handlePageBeforeEnter = () => {
+  if (typeof window !== 'undefined') {
+    window.scrollTo({ top: 0, left: 0 })
+  }
+}
 </script>
 
 <style>
-:root {
-  --bg-color: var(--tg-theme-bg-color, #ffffff);
-  --secondary-bg: var(--tg-theme-secondary-bg-color, #f4f4f5);
-  --text-color: var(--tg-theme-text-color, #111827);
-  --hint-color: var(--tg-theme-hint-color, #6b7280);
-  --button-color: var(--tg-theme-button-color, #2481cc);
-  --button-text: var(--tg-theme-button-text-color, #ffffff);
+.page-forward-enter-active,
+.page-forward-leave-active,
+.page-back-enter-active,
+.page-back-leave-active {
+  transition:
+    transform 300ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 300ms cubic-bezier(0.2, 0, 0, 1);
+  will-change: transform, opacity;
 }
 
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--bg-color);
-  color: var(--text-color);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+.page-forward-enter-active {
+  position: relative;
+  z-index: 20;
+  min-height: 100dvh;
+  background-color: var(--tg-theme-bg-color, #fff9ef);
+  box-shadow: -8px 0 24px rgba(29, 27, 22, 0.12);
 }
 
-.container {
-  padding: 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
+.page-forward-leave-active {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
 }
 
-.card {
-  background-color: var(--secondary-bg);
-  border-radius: 12px;
-  padding: 16px;
+.page-forward-enter-from {
+  transform: translateX(100%);
 }
 
-h1,
-h2 {
-  margin: 0 0 8px 0;
-  font-size: 1.25rem;
+.page-forward-leave-to {
+  transform: translateX(-24%);
+  opacity: 0.85;
 }
 
-.subtitle {
-  margin: 0;
-  color: var(--hint-color);
-  font-size: 0.9rem;
+.page-back-enter-active {
+  position: relative;
+  z-index: 10;
+  min-height: 100dvh;
+  background-color: var(--tg-theme-bg-color, #fff9ef);
 }
 
-.badge {
-  display: inline-block;
-  margin-top: 8px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background-color: var(--button-color);
-  color: var(--button-text);
-  font-size: 0.8rem;
+.page-back-leave-active {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  z-index: 20;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--tg-theme-bg-color, #fff9ef);
+  box-shadow: -8px 0 24px rgba(29, 27, 22, 0.12);
 }
 
-.count {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin: 12px 0;
+.page-back-enter-from {
+  transform: translateX(-24%);
+  opacity: 0.85;
 }
 
-.actions {
-  display: flex;
-  gap: 10px;
+.page-back-leave-to {
+  transform: translateX(100%);
 }
 
-.btn {
-  flex: 1;
-  padding: 10px 14px;
-  border: none;
-  border-radius: 8px;
-  background-color: var(--button-color);
-  color: var(--button-text);
-  font-weight: 600;
-  cursor: pointer;
-}
+@media (prefers-reduced-motion: reduce) {
+  .page-forward-enter-active,
+  .page-forward-leave-active,
+  .page-back-enter-active,
+  .page-back-leave-active {
+    transition-duration: 0.01ms;
+  }
 
-.btn.secondary {
-  opacity: 0.8;
+  .page-forward-enter-from,
+  .page-forward-leave-to,
+  .page-back-enter-from,
+  .page-back-leave-to {
+    transform: none;
+  }
 }
 </style>

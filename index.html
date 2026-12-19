@@ -11,6 +11,50 @@
     <title>Vite App</title>
   </head>
   <body>
+    <div
+      id="app-splash"
+      aria-label="Loading laCaafee"
+      style="
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        background-color: #fff9ef;
+        color: #1d1b16;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      "
+    >
+      <div
+        style="
+          width: 88px;
+          height: 88px;
+          border-radius: 9999px;
+          padding: 4px;
+          border: 2px solid #dac0c3;
+          background-color: #ffffff;
+          box-shadow: 0 8px 24px rgba(92, 17, 38, 0.08);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <img
+          src="%BASE_URL%Honey Oat Latte.jpg"
+          alt="laCaafee emblem"
+          style="width: 100%; height: 100%; border-radius: 9999px; object-fit: cover"
+        />
+      </div>
+      <div style="text-align: center">
+        <div style="font-size: 22px; font-weight: 700; letter-spacing: 0.01em; color: #5c1126">
+          laCaafee
+        </div>
+        <div style="font-size: 12px; color: #544244; margin-top: 2px">Roastery &amp; Bakehouse</div>
+      </div>
+    </div>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
