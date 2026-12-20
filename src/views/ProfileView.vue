@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { requestContactComplete } from '@tma.js/sdk-vue'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 import { publicAssetUrl } from '../utils/assets'
@@ -33,6 +34,13 @@ onMounted(() => {
 onUnmounted(() => {
   hideBackButton()
 })
+
+const handleRequestContact = async () => {
+  triggerHaptic('medium')
+  const { raw, parsed } = await requestContactComplete()
+  console.log('raw::', raw)
+  console.log('parsed::', parsed)
+}
 </script>
 <template>
   <body class="bg-light-surface text-light-on-surface font-body antialiased">
@@ -149,10 +157,11 @@ onUnmounted(() => {
             data-component-variant="primary"
             type="button"
             class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            @click="handleRequestContact"
           >
-            <span data-design-text-token="label-lg" class="text-label-lg font-label"
-              >Edit profile</span
-            >
+            <span data-design-text-token="label-lg" class="text-label-lg font-label">
+              Request Contact
+            </span>
           </button>
         </section>
 

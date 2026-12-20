@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { copyTextToClipboard } from '@tma.js/sdk-vue'
 import { useBiometry } from '../composables/useBiometry'
 import { useTelegram } from '../composables/useTelegram'
 import { publicAssetUrl } from '../utils/assets'
@@ -93,6 +94,15 @@ const tips = [
   { rate: 0.15, label: '15%' },
   { rate: 0.2, label: '20%' },
 ]
+
+const handleCopyAccountName = (val: string) => {
+  copyTextToClipboard(val)
+  triggerHaptic('medium')
+}
+const handleCopyAccountNumber = (val: string) => {
+  copyTextToClipboard(val)
+  triggerHaptic('medium')
+}
 </script>
 
 <template>
@@ -374,37 +384,201 @@ const tips = [
             </div>
           </div>
 
-          <div
-            class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md"
-          >
-            <div class="flex items-center gap-gutter-md">
-              <div
-                class="w-10 h-7 rounded-sm bg-light-surface-container border border-light-outline-variant inline-flex items-center justify-center"
-              >
-                <span
-                  class="material-symbols-outlined text-title-md text-light-on-surface"
-                  aria-hidden="true"
-                  >credit_card</span
+          <div class="grid grid-cols-1 gap-gutter-sm">
+            <button
+              type="button"
+              data-pay-method="card"
+              aria-pressed="false"
+              class="pay-method-btn w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md text-left hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+            >
+              <div class="flex items-center gap-gutter-md">
+                <div
+                  class="w-10 h-7 rounded-sm bg-light-surface-container border border-light-outline-variant inline-flex items-center justify-center shrink-0"
                 >
+                  <span
+                    class="material-symbols-outlined text-title-md text-light-on-surface"
+                    aria-hidden="true"
+                    >credit_card</span
+                  >
+                </div>
+                <div class="flex flex-col">
+                  <span
+                    data-design-text-token="label-lg"
+                    class="font-label text-label-lg text-light-on-surface"
+                    >Visa ending in 4242</span
+                  >
+                  <span
+                    data-design-text-token="body-sm"
+                    class="font-body text-body-sm text-light-on-surface-variant"
+                    >Apple Pay &amp; cards accepted</span
+                  >
+                </div>
               </div>
-              <div class="flex flex-col">
+              <span
+                data-design-text-token="label-md"
+                class="pay-method-badge font-label text-label-md text-light-on-surface-variant"
+                >Saved</span
+              >
+            </button>
+
+            <div
+              data-pay-method="bank"
+              class="pay-method-bank-box rounded-md bg-light-surface-variant border border-light-primary p-gutter-md flex flex-col gap-gutter-md"
+            >
+              <button
+                type="button"
+                data-pay-method="bank"
+                aria-pressed="true"
+                class="pay-method-btn w-full flex items-center justify-between gap-gutter-md text-left"
+              >
+                <div class="flex items-center gap-gutter-md">
+                  <div
+                    class="w-10 h-7 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center shrink-0"
+                  >
+                    <span
+                      class="material-symbols-outlined text-title-md text-light-primary"
+                      aria-hidden="true"
+                      >account_balance</span
+                    >
+                  </div>
+                  <div class="flex flex-col">
+                    <span
+                      data-design-text-token="label-lg"
+                      class="font-label text-label-lg text-light-on-surface"
+                      >Instant Bank Transfer</span
+                    >
+                    <span
+                      data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >Pay directly from your bank</span
+                    >
+                  </div>
+                </div>
                 <span
-                  data-design-text-token="label-lg"
-                  class="font-label text-label-lg text-light-on-surface"
-                  >Visa ending in 4242</span
+                  data-design-text-token="label-md"
+                  class="pay-method-badge font-label text-label-md text-light-primary"
+                  >Selected</span
                 >
+              </button>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label
+                  for="bank-select"
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Choose bank</label
+                >
+                <select
+                  id="bank-select"
+                  name="bank"
+                  class="custom-select w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+                  <option value selected>Select your bank</option>
+                  <option value="chase">ABA</option>
+                  <option value="bofa">ACLEDA</option>
+                  <option value="wells-fargo">PPCB</option>
+                  <option value="citibank">AMK</option>
+                  <option value="capital-one">Wing</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label
+                  for="bank-account-name"
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Account name</label
+                >
+                <div
+                  class="flex items-center gap-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant px-gutter-md py-gutter-sm"
+                >
+                  <input
+                    id="bank-account-name"
+                    type="text"
+                    value="laCaafee Roastery LLC"
+                    disabled
+                    class="flex-1 min-w-0 bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface-variant focus:ring-0 cursor-not-allowed"
+                  />
+                  <button
+                    type="button"
+                    data-copy-target="bank-account-name"
+                    aria-label="Copy account name"
+                    class="copy-field-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-primary hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0"
+                    @click="handleCopyAccountName('laCaafee Roastery LLC')"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+                      >content_copy</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label
+                  for="bank-account-number"
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Account number</label
+                >
+                <div
+                  class="flex items-center gap-gutter-xs rounded-md bg-light-surface-container border border-light-outline-variant px-gutter-md py-gutter-sm"
+                >
+                  <input
+                    id="bank-account-number"
+                    type="text"
+                    value="0048 9210 7341"
+                    disabled
+                    class="flex-1 min-w-0 bg-transparent border-0 p-0 font-mono text-mono-md text-light-on-surface-variant tabular-nums focus:ring-0 cursor-not-allowed"
+                  />
+                  <button
+                    type="button"
+                    data-copy-target="bank-account-number"
+                    aria-label="Copy account number"
+                    class="copy-field-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-primary hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0"
+                    @click="handleCopyAccountNumber('0048 9210 7341')"
+                  >
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true"
+                      >content_copy</span
+                    >
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
                 <span
-                  data-design-text-token="body-sm"
-                  class="font-body text-body-sm text-light-on-surface-variant"
-                  >Apple Pay &amp; cards accepted</span
+                  data-design-text-token="label-md"
+                  class="font-label text-label-md text-light-on-surface"
+                  >Transfer receipt</span
                 >
+                <input id="transfer-receipt-input" type="file" accept="image/*" class="sr-only" />
+                <label
+                  for="transfer-receipt-input"
+                  class="w-full rounded-md border border-dashed border-light-outline bg-light-surface-container-lowest p-gutter-md flex items-center gap-gutter-md cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change"
+                >
+                  <div
+                    class="w-10 h-10 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center shrink-0"
+                  >
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
+                      >add_photo_alternate</span
+                    >
+                  </div>
+                  <div class="flex-1 min-w-0 flex flex-col">
+                    <span
+                      id="receipt-upload-title"
+                      data-design-text-token="label-md"
+                      class="font-label text-label-md text-light-on-surface"
+                      >Upload payment screenshot</span
+                    >
+                    <span
+                      id="receipt-upload-meta"
+                      data-design-text-token="body-sm"
+                      class="font-body text-body-sm text-light-on-surface-variant"
+                      >JPG or PNG up to 5 MB</span
+                    >
+                  </div>
+                </label>
               </div>
             </div>
-            <span
-              data-design-text-token="label-md"
-              class="font-label text-label-md text-light-primary"
-              >Default</span
-            >
           </div>
         </section>
 
