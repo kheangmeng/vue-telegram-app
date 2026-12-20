@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { requestContactComplete } from '@tma.js/sdk-vue'
 import { useTelegram } from '../composables/useTelegram'
@@ -10,6 +10,9 @@ const router = useRouter()
 const { user, showBackButton, hideBackButton, triggerHaptic, showAlert } = useTelegram()
 const { isSupported, isScanning, scannedValue, errorMessage, scanQrCode, clearResult } =
   useNativeQrScanner()
+const contactRaw = ref()
+const contactParser = ref()
+
 const handleScanQrCode = async () => {
   triggerHaptic('medium')
   try {
@@ -38,8 +41,8 @@ onUnmounted(() => {
 const handleRequestContact = async () => {
   triggerHaptic('medium')
   const { raw, parsed } = await requestContactComplete()
-  console.log('raw::', raw)
-  console.log('parsed::', parsed)
+  contactRaw.value = raw
+  contactParser.value = parsed
 }
 </script>
 <template>
@@ -164,6 +167,10 @@ const handleRequestContact = async () => {
             </span>
           </button>
         </section>
+
+        <pre>Raw: {{ contactRaw }}</pre>
+        <br />
+        <pre>Parser: {{ contactParser }}</pre>
 
         <!-- Roastery Stamps Card -->
         <section

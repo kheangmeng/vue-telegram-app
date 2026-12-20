@@ -1,6 +1,6 @@
 @import './base.css';
 @import 'tailwindcss';
-@import 'material-symbols';
+@import 'material-symbols/outlined.css';
 @config '../../tailwind.config.ts';
 
 html,
