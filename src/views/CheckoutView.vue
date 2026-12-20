@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
 import { copyTextToClipboard } from '@tma.js/sdk-vue'
 import { useBiometry } from '../composables/useBiometry'
 import { useTelegram } from '../composables/useTelegram'
@@ -58,6 +59,9 @@ const handleMainButtonClick = async () => {
 
   try {
     triggerHapticNotify('success')
+    toast.info('Cashier confirm payment soon!', {
+      description: 'Your order start preparing.',
+    })
     router.replace('/payment-success')
   } finally {
     isSubmitting.value = false
@@ -107,10 +111,12 @@ const tips = [
 const handleCopyAccountName = (val: string) => {
   copyTextToClipboard(val)
   triggerHaptic('medium')
+  toast.success('Account Name Copied!')
 }
 const handleCopyAccountNumber = (val: string) => {
   copyTextToClipboard(val)
   triggerHaptic('medium')
+  toast.success('Account Number Copied!')
 }
 </script>
 

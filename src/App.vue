@@ -1,4 +1,5 @@
 <template>
+  <Toaster position="top-center" theme="system" richColors />
   <AppLoadingScreen :visible="!isAppReady" />
 
   <div class="relative min-h-dvh overflow-x-hidden bg-light-surface">
@@ -12,6 +13,8 @@
 
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import { Toaster } from 'vue-sonner'
+import 'vue-sonner/style.css'
 import AppLoadingScreen from './components/AppLoadingScreen.vue'
 import { useAppReady } from './composables/useAppReady'
 import { useNavigationDirection } from './composables/useNavigationDirection'
