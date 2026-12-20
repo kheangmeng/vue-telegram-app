@@ -3,6 +3,9 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useTelegram, useFullscreenToggle } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 import { publicAssetUrl } from '../utils/assets'
+import IconFullscreenExit from '~icons/material-symbols/fullscreen-exit'
+import IconList from '~icons/material-symbols/list'
+import IconQrCodeScanner from '~icons/material-symbols/qr-code-scanner'
 
 const {
   user,
@@ -154,7 +157,7 @@ const handleClose = async () => {
               type="button"
               class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">list</span>
+              <IconList class="text-title-md shrink-0" aria-hidden="true" />
               <span
                 id="header-scan-label"
                 data-design-text-token="label-md"
@@ -276,9 +279,7 @@ const handleClose = async () => {
           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           @click="exitFullScreen"
         >
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
-            fullscreen_exit
-          </span>
+          <IconFullscreenExit class="text-title-lg shrink-0" aria-hidden="true" />
           <span data-design-text-token="label-lg" class="text-label-lg font-label">
             Exit Fullscreen
           </span>
@@ -291,9 +292,7 @@ const handleClose = async () => {
           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           @click="handleScanQrCode"
         >
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">
-            qr_code_scanner
-          </span>
+          <IconQrCodeScanner class="text-title-lg shrink-0" aria-hidden="true" />
           <span data-design-text-token="label-lg" class="text-label-lg font-label"
             >Scan table QR</span
           >

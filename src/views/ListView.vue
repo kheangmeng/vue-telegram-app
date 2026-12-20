@@ -4,6 +4,9 @@ import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 import { publicAssetUrl } from '../utils/assets'
+import IconClose from '~icons/material-symbols/close'
+import IconQrCode2 from '~icons/material-symbols/qr-code-2'
+import IconQrCodeScanner from '~icons/material-symbols/qr-code-scanner'
 
 const router = useRouter()
 const { triggerHaptic, showBackButton, hideBackButton, showAlert } = useTelegram()
@@ -126,9 +129,7 @@ const items = [
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
           @click="handleScanQrCode"
         >
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-            >qr_code_scanner</span
-          >
+          <IconQrCodeScanner class="text-title-md shrink-0" aria-hidden="true" />
           <span
             id="header-scan-label"
             data-design-text-token="label-md"
@@ -310,9 +311,7 @@ const items = [
           class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label shadow-lg hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
           @click="handleScanQrCode"
         >
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
-            >qr_code_scanner</span
-          >
+          <IconQrCodeScanner class="text-title-lg shrink-0" aria-hidden="true" />
           <span data-design-text-token="label-lg" class="text-label-lg font-label"
             >Scan table QR</span
           >
@@ -347,18 +346,17 @@ const items = [
               aria-label="Close scanner"
               class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-high"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              <IconClose class="text-title-md shrink-0" aria-hidden="true" />
             </button>
           </div>
 
           <div
             class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface p-gutter-xl flex flex-col items-center justify-center gap-gutter-md border border-light-outline"
           >
-            <span
-              class="material-symbols-outlined text-display-lg text-light-secondary-container"
+            <IconQrCode2
+              class="text-display-lg text-light-secondary-container shrink-0"
               aria-hidden="true"
-              >qr_code_2</span
-            >
+            />
             <p data-design-text-token="body-md" class="font-body text-body-md text-center">
               Point your camera at the brass emblem on your café table to link your order.
             </p>

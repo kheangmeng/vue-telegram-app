@@ -5,6 +5,15 @@ import { copyTextToClipboard } from '@tma.js/sdk-vue'
 import { useBiometry } from '../composables/useBiometry'
 import { useTelegram } from '../composables/useTelegram'
 import { publicAssetUrl } from '../utils/assets'
+import IconAccountBalanceOutline from '~icons/material-symbols/account-balance-outline'
+import IconAdd from '~icons/material-symbols/add'
+import IconAddPhotoAlternateOutline from '~icons/material-symbols/add-photo-alternate-outline'
+import IconContentCopyOutline from '~icons/material-symbols/content-copy-outline'
+import IconCreditCardOutline from '~icons/material-symbols/credit-card-outline'
+import IconLockOutline from '~icons/material-symbols/lock-outline'
+import IconQrCodeScanner from '~icons/material-symbols/qr-code-scanner'
+import IconRemove from '~icons/material-symbols/remove'
+import IconTableRestaurantOutline from '~icons/material-symbols/table-restaurant-outline'
 
 const router = useRouter()
 const {
@@ -168,9 +177,7 @@ const handleCopyAccountNumber = (val: string) => {
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
           @click="triggerHaptic('medium')"
         >
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-            >qr_code_scanner</span
-          >
+          <IconQrCodeScanner class="text-title-md shrink-0" aria-hidden="true" />
           <span
             id="checkout-table-chip"
             data-design-text-token="label-md"
@@ -201,9 +208,7 @@ const handleCopyAccountNumber = (val: string) => {
               <div
                 class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0"
               >
-                <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
-                  >table_restaurant</span
-                >
+                <IconTableRestaurantOutline class="text-title-lg shrink-0" aria-hidden="true" />
               </div>
               <div class="flex flex-col min-w-0">
                 <span
@@ -299,9 +304,7 @@ const handleCopyAccountNumber = (val: string) => {
                       disabled
                       @click="triggerHaptic('medium')"
                     >
-                      <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-                        >remove</span
-                      >
+                      <IconRemove class="text-title-md shrink-0" aria-hidden="true" />
                     </button>
                     <input
                       type="number"
@@ -317,9 +320,7 @@ const handleCopyAccountNumber = (val: string) => {
                       class="qty-inc inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high"
                       @click="triggerHaptic('medium')"
                     >
-                      <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-                        >add</span
-                      >
+                      <IconAdd class="text-title-md shrink-0" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -379,7 +380,7 @@ const handleCopyAccountNumber = (val: string) => {
               Payment Method
             </h2>
             <div class="inline-flex items-center gap-gutter-xs text-light-on-surface-variant">
-              <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock</span>
+              <IconLockOutline class="text-body-md shrink-0" aria-hidden="true" />
               <span data-design-text-token="body-sm" class="font-body text-body-sm">Encrypted</span>
             </div>
           </div>
@@ -395,11 +396,10 @@ const handleCopyAccountNumber = (val: string) => {
                 <div
                   class="w-10 h-7 rounded-sm bg-light-surface-container border border-light-outline-variant inline-flex items-center justify-center shrink-0"
                 >
-                  <span
-                    class="material-symbols-outlined text-title-md text-light-on-surface"
+                  <IconCreditCardOutline
+                    class="text-title-md text-light-on-surface shrink-0"
                     aria-hidden="true"
-                    >credit_card</span
-                  >
+                  />
                 </div>
                 <div class="flex flex-col">
                   <span
@@ -435,11 +435,10 @@ const handleCopyAccountNumber = (val: string) => {
                   <div
                     class="w-10 h-7 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant inline-flex items-center justify-center shrink-0"
                   >
-                    <span
-                      class="material-symbols-outlined text-title-md text-light-primary"
+                    <IconAccountBalanceOutline
+                      class="text-title-md text-light-primary shrink-0"
                       aria-hidden="true"
-                      >account_balance</span
-                    >
+                    />
                   </div>
                   <div class="flex flex-col">
                     <span
@@ -506,9 +505,7 @@ const handleCopyAccountNumber = (val: string) => {
                     class="copy-field-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-primary hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0"
                     @click="handleCopyAccountName('laCaafee Roastery LLC')"
                   >
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-                      >content_copy</span
-                    >
+                    <IconContentCopyOutline class="text-title-md shrink-0" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -537,9 +534,7 @@ const handleCopyAccountNumber = (val: string) => {
                     class="copy-field-btn inline-flex items-center justify-center w-8 h-8 rounded-full text-light-primary hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change shrink-0"
                     @click="handleCopyAccountNumber('0048 9210 7341')"
                   >
-                    <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-                      >content_copy</span
-                    >
+                    <IconContentCopyOutline class="text-title-md shrink-0" aria-hidden="true" />
                   </button>
                 </div>
               </div>
@@ -558,9 +553,10 @@ const handleCopyAccountNumber = (val: string) => {
                   <div
                     class="w-10 h-10 rounded-full bg-light-surface-container text-light-primary inline-flex items-center justify-center shrink-0"
                   >
-                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true"
-                      >add_photo_alternate</span
-                    >
+                    <IconAddPhotoAlternateOutline
+                      class="text-title-lg shrink-0"
+                      aria-hidden="true"
+                    />
                   </div>
                   <div class="flex-1 min-w-0 flex flex-col">
                     <span

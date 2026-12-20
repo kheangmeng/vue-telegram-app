@@ -4,6 +4,9 @@ import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 import { publicAssetUrl } from '../utils/assets'
+import IconAdd from '~icons/material-symbols/add'
+import IconQrCodeScanner from '~icons/material-symbols/qr-code-scanner'
+import IconRemove from '~icons/material-symbols/remove'
 
 const router = useRouter()
 const { triggerHaptic, showBackButton, hideBackButton, showAlert } = useTelegram()
@@ -96,9 +99,7 @@ const handleScanQrCode = async () => {
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
           @click="handleScanQrCode"
         >
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-            >qr_code_scanner</span
-          >
+          <IconQrCodeScanner class="text-title-md shrink-0" aria-hidden="true" />
           <span
             id="detail-scan-label"
             data-design-text-token="label-md"
@@ -368,7 +369,7 @@ const handleScanQrCode = async () => {
               class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface disabled:opacity-40"
               @click="triggerHaptic('medium')"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+              <IconRemove class="text-title-md shrink-0" aria-hidden="true" />
             </button>
             <input
               id="qty-input"
@@ -388,7 +389,7 @@ const handleScanQrCode = async () => {
               class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high"
               @click="triggerHaptic('medium')"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <IconAdd class="text-title-md shrink-0" aria-hidden="true" />
             </button>
           </div>
 

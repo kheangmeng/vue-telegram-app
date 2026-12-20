@@ -46,17 +46,16 @@ describe('App launch loading screen, scroll-to-top, and page entry animation', (
     vi.restoreAllMocks()
   })
 
-  it('keeps the logo loading screen visible until Material Symbols fonts finish loading', async () => {
-    let resolveFontLoad!: () => void
-    const fontLoadPromise = new Promise<FontFace[]>((resolve) => {
-      resolveFontLoad = () => resolve([])
+  it('keeps the logo loading screen visible until document fonts and initial render finish', async () => {
+    let resolveFontReady!: () => void
+    const fontReadyPromise = new Promise<void>((resolve) => {
+      resolveFontReady = resolve
     })
 
     Object.defineProperty(document, 'fonts', {
       configurable: true,
       value: {
-        load: vi.fn<FontFaceSet['load']>(() => fontLoadPromise),
-        ready: Promise.resolve(),
+        ready: fontReadyPromise,
       },
     })
 
@@ -72,7 +71,7 @@ describe('App launch loading screen, scroll-to-top, and page entry animation', (
     await flushPromises()
     expect(wrapper.find('[role="status"]').exists()).toBe(true)
 
-    resolveFontLoad()
+    resolveFontReady()
     await flushPromises()
     await new Promise((resolve) => setTimeout(resolve, 40))
     await flushPromises()

@@ -3,6 +3,9 @@ import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useTelegram } from '../composables/useTelegram'
 import { publicAssetUrl } from '../utils/assets'
+import IconCheck from '~icons/material-symbols/check'
+import IconChevronRight from '~icons/material-symbols/chevron-right'
+import IconCoffeeOutline from '~icons/material-symbols/coffee-outline'
 
 const router = useRouter()
 const { triggerHaptic, showMainButton, hideMainButton } = useTelegram()
@@ -71,7 +74,7 @@ onUnmounted(() => {
           <div
             class="w-16 h-16 rounded-full bg-light-tertiary text-light-on-tertiary inline-flex items-center justify-center"
           >
-            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check</span>
+            <IconCheck class="text-headline-lg shrink-0" aria-hidden="true" />
           </div>
 
           <div class="flex flex-col gap-gutter-xs">
@@ -250,7 +253,7 @@ onUnmounted(() => {
             <div
               class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center shrink-0"
             >
-              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">coffee</span>
+              <IconCoffeeOutline class="text-title-lg shrink-0" aria-hidden="true" />
             </div>
             <div class="flex flex-col min-w-0">
               <span
@@ -265,11 +268,10 @@ onUnmounted(() => {
               >
             </div>
           </div>
-          <span
-            class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0"
+          <IconChevronRight
+            class="text-title-md text-light-on-surface-variant shrink-0"
             aria-hidden="true"
-            >chevron_right</span
-          >
+          />
         </router-link>
       </main>
 

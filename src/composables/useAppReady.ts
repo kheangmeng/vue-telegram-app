@@ -12,25 +12,20 @@ function waitForNextFrame(): Promise<void> {
   })
 }
 
-async function waitForMaterialSymbolsAndFonts(): Promise<void> {
+async function waitForFontsReady(): Promise<void> {
   if (typeof document === 'undefined' || !('fonts' in document) || !document.fonts) {
     return
   }
-
-  const fontReadyPromise = Promise.allSettled([
-    document.fonts.load('24px "Material Symbols Outlined"'),
-    document.fonts.ready,
-  ]).then(() => undefined)
 
   const timeoutPromise = new Promise<void>((resolve) => {
     setTimeout(resolve, FONT_LOAD_TIMEOUT_MS)
   })
 
-  await Promise.race([fontReadyPromise, timeoutPromise])
+  await Promise.race([document.fonts.ready.then(() => undefined), timeoutPromise])
 }
 
 /**
- * Tracks when the initial route, Material Symbols icon font, and first paint have completed.
+ * Tracks when the initial route, document fonts, and first paint have completed.
  */
 export function useAppReady(router: Router) {
   const isAppReady = ref(false)
@@ -40,7 +35,7 @@ export function useAppReady(router: Router) {
 
     await router.isReady()
     await nextTick()
-    await waitForMaterialSymbolsAndFonts()
+    await waitForFontsReady()
     await nextTick()
     await waitForNextFrame()
     await waitForNextFrame()

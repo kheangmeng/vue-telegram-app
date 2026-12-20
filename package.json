@@ -19,12 +19,12 @@
   "dependencies": {
     "@tma.js/sdk": "^3.3.0",
     "@tma.js/sdk-vue": "^1.0.23",
-    "material-symbols": "^0.50.0",
     "pinia": "^4.0.3",
     "vue": "^3.5.42",
     "vue-router": "^5.3.1"
   },
   "devDependencies": {
+    "@iconify-json/material-symbols": "^1.2.103",
     "@playwright/test": "^1.63.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/node24": "^24.0.5",
@@ -39,6 +39,7 @@
     "npm-run-all2": "^9.0.3",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.0",
+    "unplugin-icons": "^24.0.1",
     "vite": "catalog:",
     "vite-plugin-vue-devtools": "^8.2.1",
     "vite-plus": "catalog:",

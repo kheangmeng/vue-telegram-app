@@ -1,38 +1,10 @@
 import { fileURLToPath, URL } from 'node:url'
 
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig, lazyPlugins, type Plugin } from 'vite-plus'
+import { defineConfig, lazyPlugins } from 'vite-plus'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
-
-function preloadMaterialSymbols(): Plugin {
-  return {
-    name: 'preload-material-symbols',
-    transformIndexHtml: {
-      order: 'post',
-      handler(html, ctx) {
-        if (!ctx.bundle) return html
-        const fontAsset = Object.keys(ctx.bundle).find((key) =>
-          /material-symbols-outlined.*\.woff2$/.test(key),
-        )
-        if (!fontAsset) return html
-        return [
-          {
-            tag: 'link',
-            attrs: {
-              rel: 'preload',
-              as: 'font',
-              type: 'font/woff2',
-              crossorigin: '',
-              href: `${base}${fontAsset}`,
-            },
-            injectTo: 'head',
-          },
-        ]
-      },
-    },
-  }
-}
+import Icons from 'unplugin-icons/vite'
 
 const [owner, repository] = process.env.GITHUB_REPOSITORY?.split('/') ?? []
 const base =
@@ -173,7 +145,7 @@ export default defineConfig({
       },
     ],
   },
-  plugins: lazyPlugins(() => [tailwindcss(), vue(), vueDevTools(), preloadMaterialSymbols()]),
+  plugins: lazyPlugins(() => [tailwindcss(), vue(), vueDevTools(), Icons({ compiler: 'vue3' })]),
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

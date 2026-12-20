@@ -5,6 +5,13 @@ import { requestContactComplete } from '@tma.js/sdk-vue'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 import { publicAssetUrl } from '../utils/assets'
+import IconCoffeeOutline from '~icons/material-symbols/coffee-outline'
+import IconCreditCardOutline from '~icons/material-symbols/credit-card-outline'
+import IconLocalCafeOutline from '~icons/material-symbols/local-cafe-outline'
+import IconNotificationsOutline from '~icons/material-symbols/notifications-outline'
+import IconQrCodeScanner from '~icons/material-symbols/qr-code-scanner'
+import IconRadioButtonUnchecked from '~icons/material-symbols/radio-button-unchecked'
+import IconRedeem from '~icons/material-symbols/redeem'
 
 const router = useRouter()
 const { user, showBackButton, hideBackButton, triggerHaptic, showAlert } = useTelegram()
@@ -90,9 +97,7 @@ const handleRequestContact = async () => {
           class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant font-label transition-colors duration-state-change ease-state-change shrink-0"
           @click="handleScanQrCode"
         >
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-            >qr_code_scanner</span
-          >
+          <IconQrCodeScanner class="text-title-md shrink-0" aria-hidden="true" />
           <span
             id="profile-scan-label"
             data-design-text-token="label-md"
@@ -200,56 +205,52 @@ const handleRequestContact = async () => {
             <div
               class="h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+              <IconCoffeeOutline class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+              <IconCoffeeOutline class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+              <IconCoffeeOutline class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+              <IconCoffeeOutline class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+              <IconCoffeeOutline class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+              <IconCoffeeOutline class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">coffee</span>
+              <IconCoffeeOutline class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-outline inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-                >radio_button_unchecked</span
-              >
+              <IconRadioButtonUnchecked class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-outline inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true"
-                >radio_button_unchecked</span
-              >
+              <IconRadioButtonUnchecked class="text-title-md shrink-0" aria-hidden="true" />
             </div>
             <div
               class="h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container inline-flex items-center justify-center"
             >
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">redeem</span>
+              <IconRedeem class="text-title-md shrink-0" aria-hidden="true" />
             </div>
           </div>
 
@@ -336,11 +337,10 @@ const handleRequestContact = async () => {
           >
             <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
-                <span
-                  class="material-symbols-outlined text-title-lg text-light-on-surface-variant"
+                <IconLocalCafeOutline
+                  class="text-title-lg text-light-on-surface-variant shrink-0"
                   aria-hidden="true"
-                  >local_cafe</span
-                >
+                />
                 <span
                   data-design-text-token="body-md"
                   class="font-body text-body-md text-light-on-surface"
@@ -356,11 +356,10 @@ const handleRequestContact = async () => {
 
             <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
-                <span
-                  class="material-symbols-outlined text-title-lg text-light-on-surface-variant"
+                <IconCreditCardOutline
+                  class="text-title-lg text-light-on-surface-variant shrink-0"
                   aria-hidden="true"
-                  >credit_card</span
-                >
+                />
                 <span
                   data-design-text-token="body-md"
                   class="font-body text-body-md text-light-on-surface"
@@ -376,11 +375,10 @@ const handleRequestContact = async () => {
 
             <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
               <div class="flex items-center gap-gutter-md">
-                <span
-                  class="material-symbols-outlined text-title-lg text-light-on-surface-variant"
+                <IconNotificationsOutline
+                  class="text-title-lg text-light-on-surface-variant shrink-0"
                   aria-hidden="true"
-                  >notifications</span
-                >
+                />
                 <span
                   data-design-text-token="body-md"
                   class="font-body text-body-md text-light-on-surface"
