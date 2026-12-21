@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { requestContactComplete } from '@tma.js/sdk-vue'
+import { requestContactComplete, openLink } from '@tma.js/sdk-vue'
 import { useTelegram } from '../composables/useTelegram'
 import { useNativeQrScanner } from '../composables/useNativeQrScanner'
 import { publicAssetUrl } from '../utils/assets'
@@ -50,6 +50,11 @@ const handleRequestContact = async () => {
   const { raw, parsed } = await requestContactComplete()
   contactRaw.value = raw
   contactParser.value = parsed
+}
+
+const handleOpenLink = () => {
+  triggerHaptic('medium')
+  openLink('https://kheangmeng.github.io/next-landing-page/company')
 }
 </script>
 <template>
@@ -142,8 +147,10 @@ const handleRequestContact = async () => {
             <span
               data-design-text-token="mono-sm"
               class="font-mono text-mono-sm text-light-on-surface-variant"
-              >@{{ user?.username || 'Guest' }} · Member since 2024</span
+              @click="handleOpenLink"
             >
+              @{{ user?.username || 'Guest' }} · Member since 2024
+            </span>
           </div>
 
           <!-- COMPONENT: typography-body -->
@@ -173,9 +180,9 @@ const handleRequestContact = async () => {
           </button>
         </section>
 
-        <pre>Raw: {{ contactRaw }}</pre>
+        <pre class="text-light-primary">Raw: {{ contactRaw }}</pre>
         <br />
-        <pre>Parser: {{ contactParser }}</pre>
+        <pre class="text-light-primary">Parser: {{ contactParser }}</pre>
 
         <!-- Roastery Stamps Card -->
         <section
